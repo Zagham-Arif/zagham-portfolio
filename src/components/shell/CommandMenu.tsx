@@ -88,6 +88,12 @@ export function CommandMenu() {
       group: g('jump'),
       run: () => goTo(id),
     })),
+    {
+      id: 'writing',
+      label: t('items.writing'),
+      group: g('jump'),
+      run: () => router.push(`/${locale}/writing`),
+    },
     ...(['plain', 'tech'] as const).map(mode => ({
       id: mode,
       label: t(`items.${mode}`),

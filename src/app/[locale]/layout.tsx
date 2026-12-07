@@ -3,6 +3,7 @@ import { isValidLocale, locales } from 'i18n/config';
 import { alternates } from 'i18n/alternates';
 import { notFound } from 'next/navigation';
 import { education, personalInfo } from 'lib/data';
+import { shareAvatarAbsoluteUrl } from 'lib/og';
 import { skills } from 'lib/stack';
 import 'lib/dev-suppressions';
 import type { Metadata, Viewport } from 'next';
@@ -15,6 +16,7 @@ import {
 import { ThemeProvider } from 'next-themes';
 import { Bricolage_Grotesque, Inter, JetBrains_Mono } from 'next/font/google';
 import { CommandMenu } from 'components/shell/CommandMenu';
+import { RouteProgress } from 'components/shell/RouteProgress';
 import { IconSprite } from 'components/shell/TechIcon';
 import { viewModeScript } from 'lib/view-mode';
 import '../globals.css';
@@ -107,14 +109,11 @@ function personJsonLd(locale: string, description: string) {
     name: personalInfo.name,
     jobTitle: personalInfo.title,
     url: `${Links.siteUrl}/${locale}`,
+    image: shareAvatarAbsoluteUrl(Links.siteUrl),
     email: `mailto:${personalInfo.email}`,
     telephone: personalInfo.phone,
     description,
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'Lahore',
-      addressCountry: 'PK',
-    },
+    address: { '@type': 'PostalAddress', addressCountry: 'PK' },
     alumniOf: {
       '@type': 'CollegeOrUniversity',
       name: education[0].institution,
@@ -174,6 +173,7 @@ export default async function LocaleLayout({
             </a>
             {children}
             <CommandMenu />
+            <RouteProgress />
           </NextIntlClientProvider>
         </ThemeProvider>
       </body>

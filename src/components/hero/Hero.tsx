@@ -1,8 +1,8 @@
 import { Console } from 'components/console/Console';
+import { Avatar } from 'components/shell/Avatar';
 import { ModeText } from 'components/shell/ModeText';
 import { experiences, personalInfo, projects } from 'lib/data';
 import { getTranslations } from 'next-intl/server';
-import Image from 'next/image';
 import { Fragment } from 'react';
 import { CountUp } from './CountUp';
 
@@ -49,20 +49,7 @@ export async function Hero() {
           className="enter-up flex items-center gap-3.5"
           style={{ '--d': 0 } as React.CSSProperties}
         >
-          <span className="avatar">
-            {personalInfo.avatarUrl ? (
-              <Image
-                src={personalInfo.avatarUrl}
-                alt={personalInfo.name}
-                width={58}
-                height={58}
-                priority
-              />
-            ) : (
-              <span aria-hidden="true">ZA</span>
-            )}
-            <span className="avatar__dot" />
-          </span>
+          <Avatar priority />
           <div>
             <p className="font-semibold">{t('greeting')}</p>
             <p className="pill mt-1">

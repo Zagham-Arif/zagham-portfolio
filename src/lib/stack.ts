@@ -17,6 +17,7 @@ export const TIERS: Tier[] = ['core', 'strong', 'familiar'];
 
 export const skills: StackSkill[] = [
   { id: 'nodejs', label: 'Node.js', slug: 'nodedotjs', tier: 'core' },
+  { id: 'javascript', label: 'JavaScript', slug: 'javascript', tier: 'core' },
   { id: 'typescript', label: 'TypeScript', slug: 'typescript', tier: 'core' },
   { id: 'express', label: 'Express', slug: 'express', tier: 'core' },
   { id: 'postgres', label: 'PostgreSQL', slug: 'postgresql', tier: 'core' },
@@ -33,8 +34,13 @@ export const skills: StackSkill[] = [
   { id: 'python', label: 'Python', slug: 'python', tier: 'strong' },
   { id: 'fastapi', label: 'FastAPI', slug: 'fastapi', tier: 'strong' },
   { id: 'graphql', label: 'GraphQL', slug: 'graphql', tier: 'strong' },
+  { id: 'nestjs', label: 'NestJS', slug: 'nestjs', tier: 'strong' },
   { id: 'mysql', label: 'MySQL', slug: 'mysql', tier: 'strong' },
   { id: 'supabase', label: 'Supabase', slug: 'supabase', tier: 'strong' },
+  { id: 'stripe', label: 'Stripe', slug: 'stripe', tier: 'familiar' },
+  { id: 'django', label: 'Django', slug: 'django', tier: 'familiar' },
+  { id: 'flask', label: 'Flask', slug: 'flask', tier: 'familiar' },
+  { id: 'firebase', label: 'Firebase', slug: 'firebase', tier: 'familiar' },
   { id: 'kinesis', label: 'Kinesis', slug: null, tier: 'familiar' },
   { id: 'datadog', label: 'Datadog', slug: 'datadog', tier: 'familiar' },
   {

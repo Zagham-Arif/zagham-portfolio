@@ -1,0 +1,71 @@
+## The situation
+
+<Plain>
+
+An industrial safety product showed each client's company as a tree: head office, regions, sites, teams. Some trees were 20 to 30 levels deep. Opening one took 3 to 4 minutes and often failed, and the database behind it could not be changed.
+
+I led the team that built the safety checklist features and moved the product's backend to a cheaper setup.
+
+</Plain>
+
+<Tech>
+
+Company hierarchies were 20 to 30 levels deep, with up to 30 children per node, stored in RDS. Every read rebuilt the tree recursively inside an AWS Lambda, which took 3 to 4 minutes and hit the Lambda timeout. Moving to a NoSQL store was not an option.
+
+I led the team building the safety checklist features, and handled the DevOps for the move from monolithic APIs to serverless services.
+
+</Tech>
+
+## Constraints
+
+- The relational database stayed. Changing it was off the table.
+- Reads had to be fast for every user, not only on a warm cache.
+- The tree changes whenever someone edits a company, so a stale copy was not acceptable.
+- Hosting costs on the monolithic APIs were already too high.
+
+## Approach and trade-offs
+
+<Plain>
+
+Instead of building the tree every time someone opened it, I kept a ready-made copy of it and rebuilt that copy whenever something changed. Opening a tree became reading one file. Edits happen far less often than views, so the work moved to the rare moment instead of the common one.
+
+</Plain>
+
+<Tech>
+
+The read path should not do recursion at all. Each company edit puts a message on SQS; a sync Lambda reads the hierarchy from RDS, builds it once and writes it as JSON to S3. Several edits in a row collapse into one rebuild, because the latest message wins. The read Lambda just fetches the JSON.
+
+```ts
+// Simplified. Writes trigger a rebuild; reads never touch RDS.
+export async function onCompanyEdit(event: SQSEvent) {
+  const tree = await buildTree(latestRootId(event)); // one recursive pass
+  await s3.putObject({
+    Key: `trees/${tree.id}.json`,
+    Body: JSON.stringify(tree),
+  });
+}
+```
+
+At the same time the monolithic APIs moved to serverless microservices on AWS Lambda, provisioned with Terraform, with SQS between services and a React microservice UI on the front end.
+
+</Tech>
+
+## Result
+
+<Plain>
+
+Trees now load instantly instead of timing out, and the infrastructure costs about 30% less to run.
+
+</Plain>
+
+<Tech>
+
+No recursion on the read path and no more Lambda timeouts. Moving off the monolith with Terraform cut infrastructure cost by around 30% and made deployments repeatable.
+
+</Tech>
+
+<Lesson label="Lesson">
+
+When reads vastly outnumber writes, do the expensive work on write. A precomputed copy beat every attempt to make the recursive query faster.
+
+</Lesson>

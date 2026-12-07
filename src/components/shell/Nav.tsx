@@ -2,7 +2,7 @@
 
 import { CMDK_OPEN, emit } from 'lib/events';
 import { writeMode, type ViewMode } from 'lib/view-mode';
-import { Moon, Sun } from 'lucide-react';
+import { Menu, Moon, Sun, X } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useTheme } from 'next-themes';
 import Link from 'next/link';
@@ -89,9 +89,92 @@ export function ThemeToggle() {
   );
 }
 
+type NavId = 'work' | 'skills' | 'experience' | 'writing' | 'contact';
+const NAV_IDS: NavId[] = ['work', 'skills', 'experience', 'writing', 'contact'];
+
+const navHref = (locale: string, id: NavId) =>
+  id === 'writing' ? `/${locale}/writing` : `/${locale}#${id}`;
+
+const navCurrent = (pathname: string, id: NavId) =>
+  id === 'writing' && pathname.includes('/writing') ? 'page' : undefined;
+
+// Phone menu: a native popover, so Escape and outside clicks close it.
+function MobileMenu() {
+  const t = useTranslations('home.nav');
+  const locale = useLocale();
+  const pathname = usePathname();
+  const close = () => document.getElementById('site-menu')?.hidePopover();
+
+  return (
+    <>
+      <button
+        type="button"
+        className="icon-btn lg:hidden"
+        popoverTarget="site-menu"
+        aria-label={t('menuLabel')}
+      >
+        <Menu className="size-4" aria-hidden="true" />
+      </button>
+      <nav
+        id="site-menu"
+        popover="auto"
+        aria-label={t('menuLabel')}
+        className="menu-sheet"
+      >
+        <div className="menu-sheet__head">
+          <span className="mono text-muted-ink uppercase">{t('menu')}</span>
+          <button
+            type="button"
+            className="icon-btn"
+            popoverTarget="site-menu"
+            popoverTargetAction="hide"
+            aria-label={t('menuClose')}
+          >
+            <X className="size-4" aria-hidden="true" />
+          </button>
+        </div>
+        <ul className="menu-sheet__list">
+          {NAV_IDS.map(id => (
+            <li key={id}>
+              <Link
+                href={navHref(locale, id)}
+                onClick={close}
+                aria-current={navCurrent(pathname, id)}
+              >
+                {t(id)}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <div className="menu-sheet__foot">
+          <button
+            type="button"
+            className="icon-btn"
+            aria-label={t('commandMenu')}
+            onClick={() => {
+              close();
+              emit(CMDK_OPEN, null);
+            }}
+          >
+            ⌘K
+          </button>
+          <a
+            href={`/${locale}#contact`}
+            onClick={close}
+            className="btn btn--primary ml-auto"
+          >
+            {t('hire')} ↗
+          </a>
+        </div>
+      </nav>
+    </>
+  );
+}
+
 export function Nav() {
   const t = useTranslations('home.nav');
   const locale = useLocale();
+  const pathname = usePathname();
   const mode = useViewMode();
 
   return (
@@ -115,14 +198,15 @@ export function Nav() {
         </Link>
 
         <nav aria-label={t('mainNav')} className="ml-auto hidden gap-5 lg:flex">
-          {(['work', 'skills', 'experience', 'contact'] as const).map(id => (
-            <a
+          {NAV_IDS.map(id => (
+            <Link
               key={id}
-              href={`/${locale}#${id}`}
-              className="mono link text-muted-ink hover:text-brand uppercase"
+              href={navHref(locale, id)}
+              aria-current={navCurrent(pathname, id)}
+              className="mono link text-muted-ink hover:text-brand aria-[current=page]:text-ink uppercase"
             >
               {t(id)}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -155,6 +239,7 @@ export function Nav() {
         </button>
         <LanguageLink />
         <ThemeToggle />
+        <MobileMenu />
         <a
           href={`/${locale}#contact`}
           className="btn btn--primary btn--sm hidden md:inline-flex"

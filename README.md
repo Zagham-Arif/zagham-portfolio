@@ -8,20 +8,23 @@ Built with Next.js 16, React 19, TypeScript and Tailwind CSS 4, in English and S
 
 The homepage, top to bottom:
 
-1. **Nav**: section links, a **Plain English / Engineering** switch, the ⌘K button, language, theme and "Hire me".
-2. **Hero**: headline, a short intro in both reading modes, booking and work buttons, and four count-up numbers.
+1. **Nav**: section links (including Writing), a **Plain English / Engineering** switch, the ⌘K button, language, theme and "Hire me". Below 1024 px the links move into a full-screen menu (a native `popover`).
+2. **Hero**: photo avatar, headline, a short intro in both reading modes, booking and work buttons, and four count-up numbers.
 3. **"Try to break my system" console**: a simulated system (users → API → cache / queue → workers → DB, plus a third-party provider). Each of the three scenarios (traffic spike, provider outage, duplicate request) comes from a real project and shows the pattern that handles it. The console is labelled as a simulation.
-4. **Tech marquee**: logos scroll past and pause on hover.
+4. **Tech marquee**: logos loop continuously, pause on hover, and have a pause button (stopped entirely under reduced motion).
 5. **What I do**: four capability cards.
-6. **Work explorer**: three featured case studies, each with tabs, a problem / what I did / what changed story, an animated diagram, result tiles, and a button that runs the matching console scenario. Below it, a one-line list of the other projects, each with a mini architecture diagram.
+6. **Work explorer**: three featured case studies, each with tabs, a problem / what I did / what changed story, an animated diagram, result tiles, a button that runs the matching console scenario, and a link to the full case study. Below it, six of the other projects (the first six in `projects` order; `HOME_ROWS` in `WorkSection.tsx`), each with a mini architecture diagram (hidden on phones, where it was too small to read), and a link to `/projects` for the rest.
 7. **Stack map**: skills grouped into Core, Strong and Familiar. Each skill opens a popover that lists where it was used and can filter the work section by it.
 8. **Experience timeline**: the line fills as you scroll and the current role is marked live.
-9. **How I work**: three steps.
-10. **Contact**: email with a copy button, booking, Upwork, LinkedIn, GitHub and a live Lahore clock.
+9. **Writing**: the newest case studies and field notes, linking to `/writing`.
+10. **How I work**: three steps.
+11. **Contact**: email with a copy button, booking, Upwork, LinkedIn, GitHub and a live local clock (UTC+5).
 
-Three more pages per locale: `/projects` (the explorer plus a table of every project), `/contact` and a localized 404.
+More pages per locale: `/projects` (the explorer plus a table of every project), `/writing` (case studies and field notes), `/writing/<slug>` (one post, with its own share image and `BlogPosting` JSON-LD), `/contact` and a localized 404.
 
-**⌘K / Ctrl+K** opens a command menu from anywhere. You can copy the email, jump to a section, switch reading mode, theme or language, open a case study, or run a console demo.
+A thin bar along the top shows while a page loads after a link click (mostly on slow connections; no animation library).
+
+**⌘K / Ctrl+K** opens a command menu from anywhere. You can copy the email, jump to a section, switch reading mode, theme or language, open a case study, go to Writing, or run a console demo.
 
 ## Getting started
 
@@ -63,20 +66,24 @@ src/
 │       ├── layout.tsx          # Fonts, metadata, Person JSON-LD, theme + intl providers, ⌘K
 │       ├── page.tsx            # Homepage, composed of server sections
 │       ├── projects/, contact/ # Sub-pages with their own metadata
+│       ├── writing/            # Index and [slug]/ post pages (+ per-post share image)
 │       ├── opengraph-image.tsx # Per-locale social image (also twitter-image.tsx)
 │       ├── not-found.tsx, [...rest]/
 ├── components/
-│   ├── shell/       # Nav, CommandMenu, ModeText, TechIcon (SVG sprite)
+│   ├── shell/       # Nav, CommandMenu, ModeText, Avatar, TechIcon (SVG sprite)
 │   ├── hero/        # Hero, CountUp
 │   ├── console/     # Console, SystemDiagram, simulation.ts (pure, tested)
-│   ├── home/        # Capabilities, Marquee, HowIWork, ContactBlock, SectionHead, SiteFooter
-│   ├── work/        # WorkSection, WorkExplorer, MiniDiagram, ArchiveTable, diagrams/
+│   ├── home/        # Capabilities, Marquee, HowIWork, WritingTeaser, ContactBlock, SectionHead, SiteFooter
+│   ├── writing/     # PostCard, WritingIndex (filter island), AuthorCard, cards.ts
+│   ├── work/        # WorkSection, WorkExplorer, CaseStudyPanel (shared with posts), explorer-items.ts, MiniDiagram, ArchiveTable, diagrams/
 │   ├── stack/       # StackMap, SkillButton
 │   ├── timeline/    # Timeline, TimelineProgress
 │   └── contact/     # CopyEmail, LocalClock
 ├── lib/
 │   ├── data.ts          # Personal info, projects, experience, education
 │   ├── case-studies.ts  # The three featured projects: scenario, KPIs, wiring
+│   ├── writing.ts       # Writing posts: slug, kind, related post, reading time
+│   ├── og.tsx           # Share-image size, cached avatar data URL, OgAvatar (photo or monogram)
 │   ├── stack.ts         # Skills and their tier; where each was used
 │   ├── skills.ts        # normalizeTech(): folds "React.js"/"ReactJS" → "react"
 │   ├── lanes.ts         # Sorts a project's tech into client / service / data lanes
@@ -84,12 +91,15 @@ src/
 │   ├── view-mode.ts     # Plain / Engineering preference + no-flash inline script
 │   ├── page-metadata.ts # Sub-page metadata (canonical, hreflang, OG)
 │   └── *.test.ts        # Unit tests next to the code they cover
+├── content/writing/  # <slug>/en.mdx and es.mdx: post bodies
+├── mdx-components.tsx  # <Plain>, <Tech>, <Lesson> and heading ids for MDX
 ├── i18n/            # Locales, request config, canonical/hreflang helper
 ├── constants/links.ts
 └── proxy.ts         # next-intl locale routing (Next 16's replacement for middleware.ts)
 messages/en.json, es.json   # All visible copy
 scripts/check-i18n-keys.mjs
 public/projects/            # Project images (.webp)
+public/images/              # avatar.webp (site) and avatar.jpg (share images, JSON-LD)
 ```
 
 ## How it's built
@@ -108,11 +118,12 @@ public/projects/            # Project images (.webp)
 
 All visible text is in `messages/en.json` and `messages/es.json`. Both files need the same key structure, and `yarn check-i18n` enforces it.
 
-- **Personal details, booking link, avatar, CV paths:** `personalInfo` in `src/lib/data.ts`. Empty `avatarUrl`, `bookingUrl` or `cvUrls` hide the related UI or fall back to something else (a "ZA" monogram, the contact section, no resume button).
-- **Projects and experience:** `projects` and `experiences` in `src/lib/data.ts`. `description`, `imageAlt` and the experience keys are translation keys, not literal text. Technology names are free text, and `normalizeTech()` folds the variants together, so a new alias may need an entry in `src/lib/skills.ts`.
+- **Personal details, booking link, avatar, CV paths:** `personalInfo` in `src/lib/data.ts`. Empty `avatarUrl`, `bookingUrl` or `cvUrls` hide the related UI or fall back to something else (a "ZA" monogram, the contact section, no resume button). `shareAvatarUrl` is the JPEG copy used by the share images and JSON-LD (the image renderer can't read WebP); empty drops the photo there too.
+- **Projects and experience:** `projects` and `experiences` in `src/lib/data.ts`. `description`, `imageAlt` and the experience keys (including `locationKey`) are translation keys, not literal text. Locations are "Remote" or a country, never a city. Technology names are free text, and `normalizeTech()` folds the variants together, so a new alias may need an entry in `src/lib/skills.ts`.
 - **Featured case studies:** `src/lib/case-studies.ts` (facts and wiring), copy under `caseStudies.<id>` in the messages, and the diagram in `src/components/work/diagrams/`. A KPI with `pending: true` shows a visible `*` until the number is confirmed. Numbers on this site are real and are not estimated.
 - **Skills:** the `tier` of a skill in `src/lib/stack.ts`. Its "where used" list is derived from `projects` and `experiences`.
 - **Plain / Engineering copy:** paired keys ending in `plain` and `tech`.
+- **Writing posts:** add an entry to `posts` in `src/lib/writing.ts`, card copy under `writing.posts.<slug>` in both message files, and the body in `src/content/writing/<slug>/en.mdx` and `es.mdx`. In the body, wrap reader-specific passages in `<Plain>` and `<Tech>` (CSS shows one, like `ModeText`), keep `## ` headings outside them (they build the "On this page" list), and use `<Lesson label="…">` for the closing takeaway. A case study with `caseStudy` set reuses that project's story, diagram and numbers at the top.
 - **Links:** `src/constants/links.ts`.
 
 ## Adding a language
@@ -125,8 +136,8 @@ All visible text is in `messages/en.json` and `messages/es.json`. Both files nee
 ## SEO and accessibility
 
 - One `h1` per page, server-rendered content, and both locales prerendered with `generateStaticParams`. Pages revalidate daily so "years of experience" and the © year stay current.
-- Per-locale titles and descriptions, a canonical URL, and `en` / `es` / `x-default` hreflang on every route. Per-locale Open Graph and Twitter images. `Person` JSON-LD.
-- `sitemap.xml` (three routes × two locales), `robots.txt` and `manifest.webmanifest` are App Router routes.
+- Per-locale titles and descriptions, a canonical URL, and `en` / `es` / `x-default` hreflang on every route. Per-locale Open Graph and Twitter images, plus one per post. `Person` JSON-LD (with the photo) and `BlogPosting` JSON-LD on posts.
+- `sitemap.xml` (every route and post × two locales), `robots.txt` and `manifest.webmanifest` are App Router routes.
 - Target WCAG 2.2 AA. Icon-only buttons are labelled and at least 24 × 24 px, the explorer follows the WAI-ARIA tabs pattern, ⌘K is a native `<dialog>` opened with `showModal()` (focus trap, Escape and focus return come from the browser), the console log is `aria-live="polite"`, and the page has a skip link.
 
 ## Deployment

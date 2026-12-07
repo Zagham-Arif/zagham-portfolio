@@ -1,0 +1,71 @@
+## La situación
+
+<Plain>
+
+Un producto de seguridad industrial mostraba la empresa de cada cliente como un árbol: sede central, regiones, centros, equipos. Algunos árboles tenían de 20 a 30 niveles. Abrir uno tardaba de 3 a 4 minutos y a menudo fallaba, y la base de datos no se podía cambiar.
+
+Lideré el equipo que construyó las funciones de listas de seguridad y llevó el backend del producto a una configuración más barata.
+
+</Plain>
+
+<Tech>
+
+Las jerarquías de empresas tenían de 20 a 30 niveles, con hasta 30 hijos por nodo, guardadas en RDS. Cada lectura reconstruía el árbol de forma recursiva dentro de una AWS Lambda, que tardaba de 3 a 4 minutos y llegaba al límite de tiempo. Pasar a una base NoSQL no era una opción.
+
+Lideré el equipo de las funciones de listas de seguridad y me encargué del DevOps al pasar de APIs monolíticas a servicios serverless.
+
+</Tech>
+
+## Restricciones
+
+- La base de datos relacional se quedaba. Cambiarla no era posible.
+- Las lecturas tenían que ser rápidas para todos, no solo con la caché caliente.
+- El árbol cambia cada vez que alguien edita una empresa, así que una copia desactualizada no servía.
+- El coste de las APIs monolíticas ya era demasiado alto.
+
+## Enfoque y compromisos
+
+<Plain>
+
+En lugar de construir el árbol cada vez que alguien lo abría, guardé una copia ya construida y la regeneré cada vez que algo cambiaba. Abrir un árbol pasó a ser leer un archivo. Las ediciones son mucho menos frecuentes que las consultas, así que el trabajo se movió al momento raro en vez del habitual.
+
+</Plain>
+
+<Tech>
+
+El camino de lectura no debía hacer recursión. Cada edición pone un mensaje en SQS; una Lambda de sincronización lee la jerarquía de RDS, la construye una vez y la escribe como JSON en S3. Varias ediciones seguidas se reducen a una reconstrucción, porque gana el último mensaje. La Lambda de lectura solo trae el JSON.
+
+```ts
+// Simplificado. Las escrituras regeneran; las lecturas nunca tocan RDS.
+export async function onCompanyEdit(event: SQSEvent) {
+  const tree = await buildTree(latestRootId(event)); // una sola pasada recursiva
+  await s3.putObject({
+    Key: `trees/${tree.id}.json`,
+    Body: JSON.stringify(tree),
+  });
+}
+```
+
+A la vez, las APIs monolíticas pasaron a microservicios serverless en AWS Lambda, desplegados con Terraform, con SQS entre servicios y una interfaz React de microservicios.
+
+</Tech>
+
+## Resultado
+
+<Plain>
+
+Los árboles ahora cargan al instante en vez de fallar, y la infraestructura cuesta alrededor de un 30 % menos.
+
+</Plain>
+
+<Tech>
+
+Sin recursión en la lectura y sin más límites de tiempo en Lambda. Salir del monolito con Terraform redujo el coste de infraestructura alrededor de un 30 % e hizo los despliegues repetibles.
+
+</Tech>
+
+<Lesson label="Lección">
+
+Cuando las lecturas superan con mucho a las escrituras, haz el trabajo caro al escribir. Una copia precalculada ganó a cualquier intento de acelerar la consulta recursiva.
+
+</Lesson>

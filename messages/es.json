@@ -1,17 +1,17 @@
 {
   "seo": {
     "title": "Zagham Arif | Ingeniero Full-Stack Senior, Node.js y AWS",
-    "description": "Ingeniero full-stack senior en Lahore, Pakistán, con más de 5 años en Node.js, TypeScript, React, Next.js y AWS. Arquitectura backend, pipelines de datos y pagos.",
-    "keywords": "Ingeniero Full-Stack Senior, Desarrollador Node.js, TypeScript, NestJS, React, Next.js, Python, FastAPI, PostgreSQL, Redis, AWS, Terraform, Arquitectura Backend, Integración de Pagos, Desarrollador Remoto, Lahore Pakistán",
+    "description": "Ingeniero full-stack sénior en remoto (UTC+5) con más de 5 años en Node.js, TypeScript, React, Next.js y AWS. Arquitectura backend, pipelines de datos y pagos.",
+    "keywords": "Ingeniero Full-Stack Senior, Desarrollador Node.js, TypeScript, NestJS, React, Next.js, Python, FastAPI, PostgreSQL, Redis, AWS, Terraform, Arquitectura Backend, Integración de Pagos, Desarrollador Remoto, Remoto UTC+5",
     "personDescription": "Ingeniero full-stack sénior especializado en arquitectura backend, pipelines de datos y sistemas de pago con Node.js, TypeScript y AWS."
   },
   "projectsPage": {
     "metaTitle": "Proyectos | Zagham Arif, Ingeniero de Software Full-Stack Senior",
-    "metaDescription": "Arquitectura backend, pipelines de datos y sistemas de pago construidos en Node.js, TypeScript, Python y AWS, incluyendo auditoría de precios minoristas, donaciones recurrentes y estadísticas deportivas en tiempo real."
+    "metaDescription": "Arquitectura backend, pipelines de datos y sistemas de pago en Node.js, TypeScript, Python y AWS: auditoría de precios, donaciones y estadísticas deportivas."
   },
   "contact": {
     "metaTitle": "Contacto | Zagham Arif, Ingeniero de Software Full-Stack Senior",
-    "metaDescription": "Contacta con Zagham Arif, ingeniero full-stack senior en Lahore, Pakistán, para trabajo remoto por contrato o a tiempo completo en Node.js, TypeScript, React, Next.js y AWS."
+    "metaDescription": "Contacta con Zagham Arif, ingeniero full-stack sénior en remoto (UTC+5), para trabajo por contrato o a tiempo completo en Node.js, TypeScript, React y AWS."
   },
   "notFound": {
     "title": "404 - Página No Encontrada",
@@ -29,7 +29,7 @@
       "kind": "Pagos · Sin ánimo de lucro"
     },
     "playertotals": {
-      "description": "Plataforma de estadísticas deportivas en vivo que cubre NBA, NFL y MLB. Las estadísticas se obtienen en ciclos de 5 minutos, así que lo que ven los aficionados tiene como máximo 2–3 minutos de antigüedad. Construida sobre Node.js y TypeScript con colas Redis y MongoDB para procesamiento de datos de alto rendimiento.",
+      "description": "Plataforma de estadísticas deportivas en vivo que cubre NBA, NFL y MLB. Las estadísticas se obtienen en ciclos de 5 minutos, así que lo que ven los aficionados tiene como máximo 2–3 minutos de antigüedad. Construida sobre Node.js y TypeScript, con colas Redis y worker threads de Node.js que mantienen el procesamiento pesado fuera de la API, y MongoDB para el historial versionado.",
       "imageAlt": "Diagrama de arquitectura de la plataforma en tiempo real PlayerTotals: extracción programada de datos de partidos, cola Redis, API Node.js con MongoDB y panel React en vivo",
       "kind": "Tiempo real · Deportes"
     },
@@ -82,6 +82,7 @@
     "freelance": {
       "title": "Desarrollador Full-Stack Freelance",
       "company": "Autónomo",
+      "location": "Remoto",
       "summary": "Construyo una plataforma de donaciones recurrentes y pagos para un cliente directo, de principio a fin.",
       "responsibilities": [
         "Construyo una plataforma de donaciones recurrentes y pagos para un cliente directo, trabajando directamente con él en alcance, arquitectura y publicaciones",
@@ -95,6 +96,7 @@
     "xavor": {
       "title": "Ingeniero de Software Senior",
       "company": "Xavor Corporation",
+      "location": "Pakistán (cliente de EE. UU.)",
       "summary": "Diseñé desde cero el backend de un producto de auditoría de precios minoristas para un retailer estadounidense, sobre AWS.",
       "responsibilities": [
         "Diseñé desde cero el backend de un producto de auditoría de precios minoristas, trabajando directamente con el cliente estadounidense y bajo dirección técnica experimentada",
@@ -110,6 +112,7 @@
     "hashlogics": {
       "title": "Ingeniero de Software Senior",
       "company": "Hashlogics",
+      "location": "Pakistán",
       "summary": "Lideré equipos de entrega en cuatro productos, desde coincidencia de productos con IA hasta plataformas de cumplimiento serverless.",
       "responsibilities": [
         "Lideré equipos de desarrollo en múltiples proyectos de alto impacto incluyendo CivaSource, PlayerTotals y una plataforma de juego en tiempo real",
@@ -126,30 +129,33 @@
     "skupreme": {
       "title": "Ingeniero de Software",
       "company": "SKUPREME",
-      "summary": "Trabajo de front end en el panel web de un producto estadounidense de cadena de suministro e inventario.",
+      "location": "Remoto (EE. UU.)",
+      "summary": "Front end de un CRM de comercio electrónico con gestión automática de pedidos y catálogo, en un equipo remoto de EE. UU.",
       "responsibilities": [
-        "Amplié el panel web de un producto de cadena de suministro e inventario usado por su equipo de operaciones",
+        "Construí paneles de pedidos, inventario y clientes, un panel de administración e informes para un CRM de comercio electrónico con gestión automática de pedidos y catálogo",
         "Construí interfaces responsivas y accesibles en Next.js y TypeScript con patrones modernos de React y composición de componentes",
         "Integré el panel contra APIs REST existentes, tratando correctamente los estados de carga, vacío y error",
         "Mejoré el rendimiento percibido reduciendo re-renderizados y aplazando datos no críticos",
-        "Trabajé con un equipo totalmente remoto entre zonas horarias, manteniendo el código en sus estándares de revisión"
+        "Trabajé con Scrum en un equipo totalmente remoto de EE. UU., siguiendo la entrega en ClickUp y manteniendo el código en sus estándares de revisión"
       ]
     },
     "homeats": {
       "title": "Ingeniero de Software",
       "company": "Homeats",
+      "location": "Remoto (Turquía)",
       "summary": "Trabajo full-stack en el panel y las APIs de un marketplace de comida saludable online.",
       "responsibilities": [
         "Amplié el panel web de un marketplace de comida saludable online, cubriendo menús, pedidos y gestión de vendedores",
         "Construí el front end en Next.js y TypeScript, y las APIs REST en Node.js que lo sostienen",
         "Modelé y consulté la capa de datos para que las vistas de listado y detalle siguieran siendo rápidas al crecer el catálogo",
         "Mantuve la documentación Swagger para que el resto del equipo y los desarrolladores móviles pudieran trabajar contra la API",
-        "Resolví los diseños responsivos hasta anchos de móvil pequeños, que era de donde venía la mayor parte del tráfico"
+        "Resolví los diseños responsivos hasta anchos de móvil pequeños"
       ]
     },
     "memberhood": {
       "title": "Ingeniero de Software",
       "company": "Memberhood Inc.",
+      "location": "Remoto (Alemania)",
       "summary": "Construí el backend y el storefront de una plataforma de comercio por membresía multicomerciante con Stripe.",
       "responsibilities": [
         "Construí el backend de una plataforma de comercio por membresía sobre KeystoneJS, GraphQL y MongoDB, sirviendo a varios comerciantes independientes desde un mismo storefront",
@@ -163,13 +169,16 @@
     "gulzarsoft": {
       "title": "Ingeniero de Software Asociado",
       "company": "GulzarSoft Software House",
+      "location": "Pakistán",
       "summary": "Primer puesto profesional: JavaScript full-stack en varias aplicaciones web de clientes.",
       "responsibilities": [
         "Primer puesto profesional, trabajando en todo el stack con JavaScript en aplicaciones web de clientes",
+        "Lideré un equipo pequeño de desarrolladores en proyectos de clientes, y me encargué de llamadas con clientes y de la formación de nuevos compañeros",
         "Construí aplicaciones web responsivas en React.js y Node.js, de forma autónoma y en equipo",
         "Escribí APIs REST para filtrado, búsqueda, paginación y gestión de bases de datos sobre MySQL y MongoDB",
         "Construí un producto de fidelización donde los puntos se convierten en códigos de recarga móvil, incluyendo el paso de pago",
         "Construí el front end de una búsqueda de coches sobre anuncios extraídos, con un formulario de filtros que seguía siendo rápido con muchos resultados",
+        "Construí SICP, una app de presentaciones para eventos de investigación desplegada en AWS, y un scraper de datos de vehículos con cron hacia MongoDB",
         "Entregué por sprints, participé en la planificación ágil y adopté la revisión de código como hábito, no como trámite"
       ]
     }
@@ -180,6 +189,7 @@
       "work": "Trabajo",
       "skills": "Habilidades",
       "experience": "Experiencia",
+      "writing": "Artículos",
       "contact": "Contacto",
       "modeLabel": "Cómo leer este sitio",
       "plain": "Lenguaje sencillo",
@@ -192,15 +202,19 @@
       "plainShort": "Simple",
       "techShort": "Técnico",
       "mainNav": "Principal",
-      "skip": "Saltar al contenido"
+      "skip": "Saltar al contenido",
+      "menu": "Menú",
+      "menuLabel": "Menú del sitio",
+      "menuClose": "Cerrar menú",
+      "loading": "Cargando…"
     },
     "hero": {
       "greeting": "Hola, soy Zagham",
-      "available": "Disponible para proyectos y puestos · Lahore, UTC+5",
+      "available": "Disponible para proyectos y puestos · Remoto, UTC+5",
       "headline": "Tú traes el problema. Yo diseño el sistema.",
       "lede": {
         "plain": "Construyo los sistemas que no se ven pero mantienen tu producto rápido, fiable y seguro con tus datos, y los entrego en el plazo que necesitas, aunque el primer día no esté todo claro.",
-        "tech": "Ingeniero full-stack sénior. Diseño APIs, colas, cachés e infraestructura serverless en AWS con Node.js y TypeScript, y lidero equipos en migraciones, pagos y procesamiento de grandes volúmenes de datos."
+        "tech": "Ingeniero full-stack sénior. Diseño APIs, colas, cachés e infraestructura serverless en AWS con Node.js y TypeScript, y llevo migraciones, pagos y procesamiento de grandes volúmenes de datos desde el alcance hasta producción."
       },
       "book": "Reserva una llamada de 20 min",
       "seeWork": "Ver mi trabajo",
@@ -322,6 +336,10 @@
       "pause": "Pausar animación",
       "play": "Reanudar animación"
     },
+    "marquee": {
+      "pause": "Pausar las tecnologías en movimiento",
+      "play": "Reanudar las tecnologías en movimiento"
+    },
     "capabilities": {
       "kicker": "01 / Qué hago",
       "title": "Donde más aporto",
@@ -355,7 +373,7 @@
           "title": "Full-stack y liderazgo",
           "body": {
             "plain": "De la primera llamada con el cliente al producto entregado, con un equipo detrás.",
-            "tech": "Front ends en Next.js, estimaciones, planificación de sprints, revisión de código y liderazgo de equipos de cuatro o más."
+            "tech": "Front ends en Next.js, estimaciones, planificación de sprints, revisión de código y liderazgo de equipos de hasta cuatro personas."
           }
         }
       }
@@ -368,6 +386,7 @@
       "did": "Lo que hice",
       "changed": "Lo que cambió",
       "tryIt": "Ver este patrón en la consola en vivo",
+      "readCase": "Leer el caso completo",
       "pendingNote": "Cifra pendiente de confirmar",
       "filterLabel": "Mostrando trabajo que usó {skill}",
       "clearFilter": "Quitar",
@@ -430,17 +449,33 @@
         "hashlogics": [
           "Lideré equipos en cuatro productos, incluida la plataforma de cumplimiento de seguridad y PlayerTotals",
           "Migré APIs monolíticas a microservicios serverless en AWS Lambda con Terraform"
+        ],
+        "memberhood": [
+          "Construí el backend y la tienda de Memberstore, una tienda de membresías para varios comercios, con el equipo de producto en Alemania",
+          "Suscripciones con Stripe, alta de comercios y webhooks con procesamiento idempotente, sobre KeystoneJS, GraphQL y MongoDB"
+        ],
+        "skupreme": [
+          "Construí los paneles de pedidos, inventario y clientes de un CRM de comercio electrónico con gestión automática de pedidos y catálogo",
+          "Entregué el panel de administración y los informes en Next.js y TypeScript, en un equipo remoto de EE. UU. con Scrum"
+        ],
+        "homeats": [
+          "Full-stack en un marketplace de comida saludable: el panel en Next.js para menús, pedidos y vendedores, y las APIs REST en Node.js detrás",
+          "Mantuve al día la documentación Swagger para que los desarrolladores móviles y el resto del equipo trabajaran contra la API"
+        ],
+        "gulzarsoft": [
+          "Primer puesto: apps full-stack en React y Node.js para clientes, como un buscador de anuncios de coches y una app de puntos canjeables por recargas",
+          "Lideré un equipo pequeño de desarrolladores en proyectos de clientes, junto con llamadas con clientes y formación de nuevos compañeros"
         ]
-      },
-      "earlier": {
-        "title": "Software Engineer · Associate Software Engineer",
-        "companies": "SKUPREME · Homeats · Memberhood Inc. · GulzarSoft",
-        "where": "Remoto: EE. UU., DE, TR · Gujrat, PK",
-        "summary": "Paneles, tiendas online y APIs para productos de cadena de suministro, comida y membresías"
       }
     },
+    "writing": {
+      "kicker": "05 / Artículos",
+      "title": "Notas desde producción",
+      "intro": "La versión larga de los problemas de arriba, y notas cortas sobre fallos concretos y cómo los resolví.",
+      "all": "Todos los artículos"
+    },
     "how": {
-      "kicker": "05 / Cómo trabajo",
+      "kicker": "06 / Cómo trabajo",
       "title": "Cómo es trabajar conmigo",
       "steps": {
         "find": {
@@ -458,7 +493,7 @@
       }
     },
     "contact": {
-      "kicker": "06 / Contacto",
+      "kicker": "07 / Contacto",
       "title": "¿Tienes un backend que tiene que aguantar?",
       "body": "Proyectos freelance, rescates de backend o un puesto sénior en remoto. Cuéntame qué estás construyendo.",
       "book": "Reserva una llamada de 20 min",
@@ -469,7 +504,7 @@
       "linkedin": "LinkedIn",
       "github": "GitHub",
       "localTime": "Hora local",
-      "city": "Lahore"
+      "city": "Remoto"
     },
     "footer": {
       "rights": "© {year} Zagham Arif",
@@ -502,6 +537,7 @@
         "work": "Ir a Trabajo",
         "skills": "Ir a Habilidades",
         "experience": "Ir a Experiencia",
+        "writing": "Ir a Artículos",
         "contact": "Ir a Contacto",
         "plain": "Cambiar a lenguaje sencillo",
         "tech": "Cambiar a detalle de ingeniería",
@@ -549,7 +585,7 @@
       }
     },
     "donations": {
-      "category": "Pagos · migración en vivo · líder de equipo",
+      "category": "Pagos · migración en vivo",
       "title": "Recurring Donations Platform",
       "result": "0 caídas · 0 datos perdidos",
       "problem": {
@@ -557,12 +593,12 @@
         "tech": "Plataforma de pagos recurrentes en vivo migrando a un nuevo backend basado en Postgres y a otro proveedor de autenticación. Sin acceso a producción (tokens de pago en la BD), un esquema de CMS que no se podía exportar directamente y un cron de cobro diario a las 5 AM."
       },
       "did": {
-        "plain": "Planifiqué y ensayé cada paso primero en una copia de pruebas, y lideré al equipo como manager, desarrollador y contacto con el cliente.",
+        "plain": "Planifiqué y ensayé cada paso primero en una copia de pruebas, y después hice la migración yo mismo, trabajando directamente con el cliente.",
         "tech": "Scripts de extracción vía la API del CMS, con módulos referenciados, medios y tokens, ensayados en staging. Autenticación migrada; el cron protegido durante el cambio."
       },
       "changed": {
-        "plain": "La migración fue fluida. Los donantes no notaron nada y el equipo recibió un bonus.",
-        "tech": "0 caídas, 0 datos perdidos, 0 tokens expuestos, 0 cobros perdidos. Bonus para el equipo."
+        "plain": "La migración fue fluida, los donantes no notaron nada y recibí un bonus por ello.",
+        "tech": "0 caídas, 0 datos perdidos, 0 tokens expuestos, 0 cobros perdidos. Bonus recibido."
       },
       "kpis": ["caídas", "registros perdidos", "cobros perdidos"],
       "diagram": {
@@ -607,6 +643,93 @@
         "redisSub": "ventana caliente",
         "mongoSub": "historial completo",
         "fans": "fans"
+      }
+    }
+  },
+  "writing": {
+    "metaTitle": "Artículos | Zagham Arif, ingeniero full-stack sénior",
+    "metaDescription": "Casos de estudio y notas desde producción: una migración de pagos en vivo, AWS serverless, datos deportivos en directo y colas con worker threads.",
+    "kicker": "Artículos",
+    "title": "Notas desde producción",
+    "intro": "La versión larga de los problemas de mi página de inicio, y notas cortas sobre fallos concretos y cómo los resolví. Siempre el mismo camino: el problema, lo que hice y lo que cambió.",
+    "filterLabel": "Filtrar artículos",
+    "all": "Todo",
+    "cases": "Casos de estudio",
+    "notes": "Notas",
+    "caseLabel": "Caso de estudio",
+    "noteLabel": "Nota",
+    "minutes": "{minutes} min de lectura",
+    "back": "Artículos",
+    "breadcrumb": "Ruta de navegación",
+    "more": "Más artículos",
+    "onThisPage": "En esta página",
+    "relatedCase": "El caso completo",
+    "relatedNote": "Nota relacionada",
+    "nextCase": "Siguiente caso",
+    "nextNote": "Siguiente nota",
+    "read": "Leer",
+    "modeHint": {
+      "plain": "Estás leyendo la versión en lenguaje sencillo. Cambia a Ingeniería arriba para ver el detalle técnico.",
+      "tech": "Estás leyendo la versión de ingeniería. Cambia a Lenguaje sencillo arriba para la historia corta."
+    },
+    "byline": "Escrito por Zagham Arif",
+    "ctaTitle": "¿Tienes un sistema que necesita este cuidado?",
+    "ctaBody": "Migraciones, pagos, pipelines de datos y rescates de backend. Cuéntame qué estás construyendo.",
+    "cta": "Reserva una llamada de 20 min",
+    "posts": {
+      "live-donations-migration": {
+        "category": "Pagos · migración en vivo",
+        "title": "Migrar una plataforma de donaciones en vivo sin perder un solo cobro",
+        "summary": "Los donantes recibían cobros programados mientras se movían los datos, los accesos y las APIs.",
+        "result": "0 caídas · 0 datos perdidos · 0 cobros perdidos"
+      },
+      "safety-hierarchy-precompute": {
+        "category": "Empresa · AWS serverless",
+        "title": "Sacar un árbol de empresas de 30 niveles del camino de cada petición",
+        "summary": "Árboles de empresas de 20 a 30 niveles tardaban de 3 a 4 minutos en cargar y a menudo fallaban.",
+        "result": "~30 % menos coste de infraestructura"
+      },
+      "playertotals-live-stats": {
+        "category": "Datos deportivos · equipo de 4",
+        "title": "Estadísticas deportivas frescas con límites de peticiones estrictos",
+        "summary": "Una sola app obtenía, guardaba y servía las estadísticas a la vez, así que las páginas iban lentas y los resultados se quedaban viejos.",
+        "result": "Datos con 2–3 min como máximo"
+      },
+      "one-key-per-billing-period": {
+        "category": "Pagos",
+        "title": "Una clave por periodo de cobro: cómo un reintento nunca cobra dos veces",
+        "summary": "Los cobros dobles nacen en los reintentos. Una clave por acuerdo y periodo los evita.",
+        "result": "Ningún donante cobrado dos veces"
+      },
+      "queues-and-worker-threads": {
+        "category": "Node.js · Redis",
+        "title": "Colas y worker threads: la app sigue respondiendo mientras cargan los datos",
+        "summary": "El procesamiento pesado en el hilo principal de Node hacía esperar a la app. Las colas y los worker threads lo resolvieron.",
+        "result": "Hilo principal libre para peticiones"
+      },
+      "price-auditing-2m-records": {
+        "category": "Retail · pipeline de datos",
+        "title": "Un backend de auditoría de precios que mueve más de 2M de registros por ejecución",
+        "summary": "Una app móvil en el pasillo de la tienda necesitaba respuestas rápidas de un feed externo enorme que nunca podía consultar directamente.",
+        "result": "Más de 2M de registros por ejecución"
+      },
+      "civasource-ai-matching": {
+        "category": "Python · matching con IA",
+        "title": "Hacer que el matching de productos con IA fuera lo bastante rápido",
+        "summary": "Extraer y emparejar catálogos grandes de productos era demasiado lento para los volúmenes que necesitaban los compradores.",
+        "result": "~50 % más rápido · 1.000 productos/min"
+      },
+      "backpressure-worker-threads": {
+        "category": "Node.js · Redis",
+        "title": "Backpressure: por qué una escritura lenta puede frenar todo un feed",
+        "summary": "Leer más rápido de lo que escribes llena la memoria y frena la ingesta. Las colas y los worker threads dejan que el lado lento marque el ritmo.",
+        "result": "La ingesta nunca se frena por una escritura lenta"
+      },
+      "stripe-webhooks-once": {
+        "category": "Pagos · Stripe",
+        "title": "Verificar y procesar una vez: webhooks de Stripe sin sustos",
+        "summary": "Stripe puede enviar el mismo evento más de una vez. La verificación de firma y el procesamiento idempotente hacen que solo cuente una vez.",
+        "result": "Ningún evento reintentado cobró dos veces"
       }
     }
   }

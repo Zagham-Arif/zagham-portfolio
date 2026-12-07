@@ -6,6 +6,7 @@ import { HowIWork } from 'components/home/HowIWork';
 import { Marquee } from 'components/home/Marquee';
 import { SiteFooter } from 'components/home/SiteFooter';
 import { Timeline } from 'components/timeline/Timeline';
+import { WritingTeaser } from 'components/home/WritingTeaser';
 import { Hero } from 'components/hero/Hero';
 import { WorkSection } from 'components/work/WorkSection';
 import { StackMap } from 'components/stack/StackMap';
@@ -31,6 +32,7 @@ export default async function Home({
         <WorkSection locale={locale} />
         <StackMap />
         <Timeline />
+        <WritingTeaser />
         <HowIWork />
         <ContactBlock />
       </main>

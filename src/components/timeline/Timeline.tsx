@@ -6,9 +6,6 @@ import { slugFor } from 'lib/stack';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { TimelineProgress } from './TimelineProgress';
 
-// Roles with their own card; the rest are grouped as "earlier roles".
-const FEATURED = ['freelance', 'xavor', 'hashlogics'];
-
 const keyOf = (summaryKey: string) => summaryKey.split('.')[1];
 
 export async function Timeline() {
@@ -21,15 +18,11 @@ export async function Timeline() {
   });
   const date = (ym: string) => month.format(new Date(`${ym}-01T00:00:00`));
 
-  const featured = experiences.filter(e =>
-    FEATURED.includes(keyOf(e.summaryKey))
-  );
-  const earlier = experiences.filter(e => !featured.includes(e));
-  const earliestYear = Math.min(
-    ...earlier.map(e => Number(e.duration.start.slice(0, 4)))
-  );
-  const latestYear = Math.max(
-    ...earlier.map(e => Number((e.duration.end ?? '').slice(0, 4)))
+  // Newest end date first; several 2022 contracts overlapped.
+  const roles = [...experiences].sort(
+    (a, b) =>
+      (b.duration.end ?? '9999').localeCompare(a.duration.end ?? '9999') ||
+      b.duration.start.localeCompare(a.duration.start)
   );
 
   return (
@@ -38,7 +31,7 @@ export async function Timeline() {
       <TimelineProgress>
         <span className="timeline__fill" aria-hidden="true" />
         <ol className="m-0 list-none p-0">
-          {featured.map(exp => {
+          {roles.map(exp => {
             const key = keyOf(exp.summaryKey);
             const current = exp.duration.end === null;
             const all = tAll.raw(exp.responsibilitiesKey) as string[];
@@ -55,7 +48,7 @@ export async function Timeline() {
                     {current ? t('now') : date(exp.duration.end as string)}
                   </p>
                   <p className="text-muted-ink m-0 mt-1 text-sm">
-                    {exp.location}
+                    {tAll(exp.locationKey)}
                   </p>
                 </div>
                 <div className="card p-[22px]">
@@ -102,26 +95,6 @@ export async function Timeline() {
               </li>
             );
           })}
-          <li className="role">
-            <span className="role__dot" data-dot aria-hidden="true" />
-            <div>
-              <p className="mono text-brand m-0 uppercase">
-                {earliestYear} — {latestYear}
-              </p>
-              <p className="text-muted-ink m-0 mt-1 text-sm">
-                {t('earlier.where')}
-              </p>
-            </div>
-            <div className="card p-[22px]">
-              <h3 className="font-display m-0 mb-1 text-[21px] font-bold">
-                {t('earlier.title')}
-              </h3>
-              <p className="text-muted-ink m-0">{t('earlier.companies')}</p>
-              <p className="text-muted-ink mt-2.5 mb-0">
-                {t('earlier.summary')}
-              </p>
-            </div>
-          </li>
         </ol>
       </TimelineProgress>
     </section>
