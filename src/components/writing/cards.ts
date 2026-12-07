@@ -2,7 +2,6 @@ import { posts, writingPath, type Post } from 'lib/writing';
 import { getTranslations } from 'next-intl/server';
 import type { PostCardData } from './PostCard';
 
-// Card copy for each post, in the request locale.
 export async function postCards(
   locale: string,
   list: Post[] = posts

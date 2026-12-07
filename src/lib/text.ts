@@ -4,7 +4,6 @@ export function firstSentence(text: string): string {
   return end === -1 ? text : text.slice(0, end + 1);
 }
 
-/** A URL fragment for a heading: lower case, accents dropped, words joined by "-". */
 export function slugify(text: string): string {
   return text
     .normalize('NFD')
@@ -14,12 +13,27 @@ export function slugify(text: string): string {
     .replace(/^-|-$/g, '');
 }
 
-/** The "## " headings of a markdown source, skipping fenced code. */
+export function plainInline(markdown: string): string {
+  return markdown
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/`([^`]*)`/g, '$1')
+    .replace(/(\*\*|__|\*|_|~~)(.+?)\1/g, '$2')
+    .trim();
+}
+
+/** "## " headings outside code fences; ids match the MDX h2 component's. */
 export function headingsOf(source: string): { id: string; title: string }[] {
-  let inFence = false;
-  return source.split('\n').flatMap(line => {
-    if (line.startsWith('```')) inFence = !inFence;
-    const match = !inFence && /^## (.+)$/.exec(line.trim());
-    return match ? [{ id: slugify(match[1]), title: match[1].trim() }] : [];
+  let fence: string | null = null;
+  return source.split('\n').flatMap(raw => {
+    const line = raw.trim();
+    const marker = /^(```|~~~)/.exec(line)?.[1];
+    if (marker && (!fence || fence === marker)) {
+      fence = fence ? null : marker;
+      return [];
+    }
+    const match = !fence && /^## (.+)$/.exec(line);
+    if (!match) return [];
+    const title = plainInline(match[1]);
+    return [{ id: slugify(title), title }];
   });
 }

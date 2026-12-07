@@ -1,6 +1,5 @@
-// The Writing section: long case studies and short field notes. Bodies live in
-// src/content/writing/<slug>/<locale>.mdx; titles and card copy in
-// messages/*.json under `writing.posts.<slug>`. This file holds the wiring.
+// Bodies live in src/content/writing/<slug>/<locale>.mdx; card copy in
+// messages/*.json under `writing.posts.<slug>`.
 
 import type { CaseStudyId } from './case-studies.ts';
 
@@ -9,15 +8,11 @@ export type PostKind = 'case' | 'note';
 export interface Post {
   slug: string;
   kind: PostKind;
-  /** The home page case study this post tells in full (case studies only). */
+  /** The home page case study this post tells in full. */
   caseStudy?: CaseStudyId;
-  /** Slug of the companion post: a note for a case study, or the reverse. */
   related?: string;
-  /** Reading time in minutes, rounded. */
   minutes: number;
-  /** ISO date, used for ordering and the article's datePublished. */
   published: string;
-  /** Technology labels, matched against lib/skills for icons. */
   tags: string[];
 }
 
@@ -49,12 +44,43 @@ export const posts: Post[] = [
     tags: ['Node.js', 'TypeScript', 'Redis', 'MongoDB'],
   },
   {
+    slug: 'price-auditing-2m-records',
+    kind: 'case',
+    related: 'backpressure-worker-threads',
+    minutes: 6,
+    published: '2026-12-04',
+    tags: ['Node.js', 'TypeScript', 'Redis', 'AWS ECS', 'Terraform'],
+  },
+  {
+    slug: 'civasource-ai-matching',
+    kind: 'case',
+    minutes: 5,
+    published: '2026-12-03',
+    tags: ['Python', 'FastAPI', 'Redis'],
+  },
+  {
     slug: 'one-key-per-billing-period',
     kind: 'note',
     related: 'live-donations-migration',
     minutes: 4,
     published: '2026-12-07',
     tags: ['PostgreSQL', 'TypeScript'],
+  },
+  {
+    slug: 'backpressure-worker-threads',
+    kind: 'note',
+    related: 'price-auditing-2m-records',
+    minutes: 4,
+    published: '2026-12-04',
+    tags: ['Node.js', 'Redis'],
+  },
+  {
+    slug: 'stripe-webhooks-once',
+    kind: 'note',
+    related: 'one-key-per-billing-period',
+    minutes: 4,
+    published: '2026-12-03',
+    tags: ['Stripe', 'TypeScript', 'GraphQL'],
   },
   {
     slug: 'queues-and-worker-threads',
@@ -85,7 +111,6 @@ export function caseStudyPost(id: CaseStudyId): Post | undefined {
   return posts.find(p => p.caseStudy === id);
 }
 
-/** The next post of the same kind, wrapping around; undefined if it is the only one. */
 export function nextPost(post: Post): Post | undefined {
   const list = postsOfKind(post.kind);
   if (list.length < 2) return undefined;

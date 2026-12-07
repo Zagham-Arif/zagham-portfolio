@@ -6,9 +6,7 @@ import { personalInfo } from './data';
 const ogLocales = { en: 'en_US', es: 'es_ES' } as const;
 
 // Metadata for a sub-page. Next replaces (not merges) nested openGraph/twitter
-// objects, so every field the layout sets is repeated here with this page's text,
-// including the locale's share image (a segment with its own opengraph-image
-// file still overrides it).
+// objects, so every field the layout sets is repeated here, share image included.
 export function pageMetadata(
   locale: string,
   path: string,

@@ -4,7 +4,6 @@ export interface PostCardData {
   slug: string;
   kind: 'case' | 'note';
   href: string;
-  /** "Case study · 8 min read" */
   meta: string;
   category: string;
   title: string;
@@ -12,7 +11,7 @@ export interface PostCardData {
   result: string;
 }
 
-// One writing card. Plain props, so the index's client filter can render it too.
+// The title link's ::after covers the card, so the whole card is clickable.
 export function PostCard({
   post,
   showSummary = true,
@@ -21,16 +20,18 @@ export function PostCard({
   showSummary?: boolean;
 }) {
   return (
-    <Link href={post.href} className="post-card card lift">
-      <span className="mono text-faint">{post.meta}</span>
-      <span className="post-card__title">{post.title}</span>
-      {showSummary && (
-        <span className="post-card__summary">{post.summary}</span>
-      )}
-      <span className="post-card__foot">
+    <article className="post-card card lift">
+      <p className="mono text-faint m-0">{post.meta}</p>
+      <h3 className="post-card__title">
+        <Link href={post.href} className="post-card__link">
+          {post.title}
+        </Link>
+      </h3>
+      {showSummary && <p className="post-card__summary">{post.summary}</p>}
+      <p className="post-card__foot">
         <span className="explorer__result">{post.result}</span>
         <span className="mono text-brand">{post.category}</span>
-      </span>
-    </Link>
+      </p>
+    </article>
   );
 }

@@ -4,13 +4,14 @@ import { SiteFooter } from 'components/home/SiteFooter';
 import { ModeText } from 'components/shell/ModeText';
 import { Nav } from 'components/shell/Nav';
 import { TechIcon } from 'components/shell/TechIcon';
-import { DIAGRAMS, type DiagramLabels } from 'components/work/diagrams';
+import { CaseStudyPanel } from 'components/work/CaseStudyPanel';
+import { explorerItems } from 'components/work/explorer-items';
 import { AuthorCard } from 'components/writing/AuthorCard';
 import { postCards } from 'components/writing/cards';
 import { PostCard } from 'components/writing/PostCard';
 import { Links } from 'constants/links';
-import { caseStudies } from 'lib/case-studies';
 import { personalInfo } from 'lib/data';
+import { shareAvatarAbsoluteUrl } from 'lib/og';
 import { pageMetadata } from 'lib/page-metadata';
 import { normalizeTech } from 'lib/skills';
 import { slugFor } from 'lib/stack';
@@ -21,15 +22,17 @@ import {
   posts,
   relatedPost,
   writingPath,
+  type Post,
 } from 'lib/writing';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { createElement } from 'react';
 
 type Params = Promise<{ locale: string; slug: string }>;
-type Dual = { plain: string; tech: string };
+
+// Re-render daily so the © year in the footer stays current.
+export const revalidate = 86400;
 
 // Only the posts in lib/writing.ts exist; any other slug is a 404.
 export const dynamicParams = false;
@@ -51,11 +54,18 @@ export async function generateMetadata({
     locale,
     `/writing/${slug}`,
     `${t(`posts.${slug}.title`)} | ${personalInfo.name}`,
-    t(`posts.${slug}.summary`)
+    `${t(`posts.${slug}.summary`)} ${t(`posts.${slug}.result`)}.`
   );
 
-  // This post's own share image, not the locale-wide one pageMetadata sets.
-  const images = [`${writingPath(locale, slug)}/opengraph-image`];
+  // Overrides the locale-wide image pageMetadata sets.
+  const images = [
+    {
+      url: `${writingPath(locale, slug)}/opengraph-image`,
+      width: 1200,
+      height: 630,
+      alt: t(`posts.${slug}.title`),
+    },
+  ];
   return {
     ...base,
     twitter: { ...base.twitter, images },
@@ -76,7 +86,6 @@ export default async function PostPage({ params }: { params: Params }) {
   if (!post) notFound();
 
   const t = await getTranslations('writing');
-  const tc = await getTranslations('caseStudies');
   const tw = await getTranslations('home.work');
   const { default: Body } = await import(
     `@/content/writing/${slug}/${locale}.mdx`
@@ -89,23 +98,16 @@ export default async function PostPage({ params }: { params: Params }) {
   );
 
   const title = t(`posts.${slug}.title`);
-  const study = caseStudies.find(cs => cs.id === post.caseStudy);
-  const kpiLabels = study ? (tc.raw(`${study.id}.kpis`) as string[]) : [];
-  const story = study
-    ? ([
-        [tw('problem'), tc.raw(`${study.id}.problem`) as Dual],
-        [tw('did'), tc.raw(`${study.id}.did`) as Dual],
-        [tw('changed'), tc.raw(`${study.id}.changed`) as Dual],
-      ] as const)
-    : [];
+  const study = post.caseStudy
+    ? (await explorerItems(locale)).find(item => item.id === post.caseStudy)
+    : undefined;
 
   const related = relatedPost(post);
   const next = nextPost(post);
   const more = await postCards(
     locale,
     [related, next].filter(
-      (p, i, all): p is NonNullable<typeof p> =>
-        !!p && all.findIndex(q => q?.slug === p.slug) === i
+      (p, i, all): p is Post => !!p && all.indexOf(p) === i
     )
   );
   const moreLabel = (kind: 'case' | 'note', isRelated: boolean) =>
@@ -113,22 +115,39 @@ export default async function PostPage({ params }: { params: Params }) {
       ? t(kind === 'case' ? 'relatedCase' : 'relatedNote')
       : t(kind === 'case' ? 'nextCase' : 'nextNote');
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BlogPosting',
-    headline: title,
-    description: t(`posts.${slug}.summary`),
-    datePublished: post.published,
-    inLanguage: locale,
-    url: `${Links.siteUrl}${writingPath(locale, slug)}`,
-    image: `${Links.siteUrl}${writingPath(locale, slug)}/opengraph-image`,
-    author: {
-      '@type': 'Person',
-      name: personalInfo.name,
-      url: `${Links.siteUrl}/${locale}`,
-      image: `${Links.siteUrl}/images/avatar.jpg`,
-    },
+  const url = `${Links.siteUrl}${writingPath(locale, slug)}`;
+  const author = {
+    '@type': 'Person',
+    name: personalInfo.name,
+    url: `${Links.siteUrl}/${locale}`,
+    image: shareAvatarAbsoluteUrl(Links.siteUrl),
   };
+  const jsonLd = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: title,
+      description: t(`posts.${slug}.summary`),
+      datePublished: post.published,
+      dateModified: post.published,
+      inLanguage: locale,
+      url,
+      mainEntityOfPage: url,
+      image: `${url}/opengraph-image`,
+      keywords: post.tags.join(', '),
+      author,
+      publisher: author,
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { name: personalInfo.name, item: `${Links.siteUrl}/${locale}` },
+        { name: t('back'), item: `${Links.siteUrl}${writingPath(locale)}` },
+        { name: title, item: url },
+      ].map((crumb, i) => ({ '@type': 'ListItem', position: i + 1, ...crumb })),
+    },
+  ];
 
   const tocList = (
     <ul className="toc">
@@ -152,12 +171,19 @@ export default async function PostPage({ params }: { params: Params }) {
         />
         <article className="article">
           <header className="article__head">
-            <p className="mono text-faint m-0 uppercase">
-              <Link className="link" href={writingPath(locale)}>
-                ← {t('back')}
-              </Link>{' '}
-              / {t(post.kind === 'case' ? 'caseLabel' : 'noteLabel')}
-            </p>
+            <nav aria-label={t('breadcrumb')}>
+              <ol className="breadcrumb mono text-faint uppercase">
+                <li>
+                  <Link className="link" href={writingPath(locale)}>
+                    <span aria-hidden="true">← </span>
+                    {t('back')}
+                  </Link>
+                </li>
+                <li aria-current="page">
+                  {t(post.kind === 'case' ? 'caseLabel' : 'noteLabel')}
+                </li>
+              </ol>
+            </nav>
             <span className="kicker mono mt-5">
               {t(`posts.${slug}.category`)}
             </span>
@@ -166,6 +192,14 @@ export default async function PostPage({ params }: { params: Params }) {
             </h1>
             <div className="flex flex-wrap gap-2">
               <span className="pill">
+                <time dateTime={post.published}>
+                  {new Intl.DateTimeFormat(locale, {
+                    day: 'numeric',
+                    month: 'short',
+                    year: 'numeric',
+                  }).format(new Date(`${post.published}T00:00:00`))}
+                </time>
+                <span aria-hidden="true">·</span>
                 {t('minutes', { minutes: post.minutes })}
               </span>
               {post.tags.map(label => {
@@ -182,37 +216,15 @@ export default async function PostPage({ params }: { params: Params }) {
 
           {study && (
             <div className="article__panel card">
-              <div className="px-[clamp(16px,4vw,30px)] pt-7">
-                <div className="story">
-                  {story.map(([label, text]) => (
-                    <div key={label}>
-                      <span className="mono">{label}</span>
-                      <ModeText plain={text.plain} tech={text.tech} />
-                    </div>
-                  ))}
-                </div>
-              </div>
-              <div className="cs-art">
-                {createElement(DIAGRAMS[study.id], {
-                  l: tc.raw(`${study.id}.diagram`) as DiagramLabels,
-                })}
-              </div>
-              <dl className="kpis pb-6">
-                {study.kpis.map((kpi, i) => (
-                  <div key={kpiLabels[i]} className="kpi">
-                    <dt>{kpiLabels[i]}</dt>
-                    <dd>
-                      {kpi.value}
-                      {kpi.pending && <sup aria-hidden="true">*</sup>}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-              {study.kpis.some(k => k.pending) && (
-                <p className="mono text-faint px-[clamp(16px,4vw,30px)] pb-5">
-                  * {tw('pendingNote')}
-                </p>
-              )}
+              <CaseStudyPanel
+                item={study}
+                labels={{
+                  problem: tw('problem'),
+                  did: tw('did'),
+                  changed: tw('changed'),
+                  pendingNote: tw('pendingNote'),
+                }}
+              />
             </div>
           )}
 
@@ -235,23 +247,22 @@ export default async function PostPage({ params }: { params: Params }) {
               <div className="prose">
                 <Body />
               </div>
-              <AuthorCard className="mt-12 lg:hidden" />
             </div>
             <aside className="article__aside">
               {toc.length > 2 && (
-                <nav aria-label={t('onThisPage')}>
+                <nav aria-label={t('onThisPage')} className="article__toc">
                   <p className="mono text-faint m-0 mb-3 uppercase">
                     {t('onThisPage')}
                   </p>
                   {tocList}
                 </nav>
               )}
-              <AuthorCard className="mt-8" />
+              <AuthorCard />
             </aside>
           </div>
 
           {more.length > 0 && (
-            <nav aria-label={t('back')} className="article__more">
+            <nav aria-label={t('more')} className="article__more">
               {more.map(card => (
                 <div key={card.slug}>
                   <p className="mono text-faint m-0 mb-2 uppercase">

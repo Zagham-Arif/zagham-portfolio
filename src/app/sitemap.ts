@@ -4,17 +4,20 @@ import { posts } from 'lib/writing';
 import type { MetadataRoute } from 'next';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
-  const paths = [
-    '',
-    '/projects',
-    '/contact',
-    '/writing',
-    ...posts.map(post => `/writing/${post.slug}`),
+  const built = new Date();
+  const paths: { path: string; lastModified: Date }[] = [
+    ...['', '/projects', '/contact', '/writing'].map(path => ({
+      path,
+      lastModified: built,
+    })),
+    ...posts.map(post => ({
+      path: `/writing/${post.slug}`,
+      lastModified: new Date(post.published),
+    })),
   ];
 
   return locales.flatMap(locale =>
-    paths.map(path => ({
+    paths.map(({ path, lastModified }) => ({
       url: `${Links.siteUrl}/${locale}${path}`,
       lastModified,
       changeFrequency: 'monthly' as const,

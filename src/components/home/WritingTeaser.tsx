@@ -5,7 +5,7 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 import { SectionHead } from './SectionHead';
 
-// Home page link into /writing: the two newest case studies and the newest note.
+// The two newest case studies and the newest note.
 export async function WritingTeaser() {
   const t = await getTranslations('home.writing');
   const locale = await getLocale();
@@ -27,7 +27,7 @@ export async function WritingTeaser() {
           className="link text-brand font-semibold"
           href={writingPath(locale)}
         >
-          {t('all')} →
+          {t('all')} <span aria-hidden="true">→</span>
         </Link>
       </p>
     </section>

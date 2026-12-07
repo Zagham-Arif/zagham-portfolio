@@ -1,9 +1,12 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { PostCard, type PostCardData } from './PostCard';
 
 type Filter = 'all' | 'case' | 'note';
+
+const isFilter = (value: string | null): value is Filter =>
+  value === 'all' || value === 'case' || value === 'note';
 
 export interface WritingIndexLabels {
   filterLabel: string;
@@ -12,7 +15,7 @@ export interface WritingIndexLabels {
   notes: string;
 }
 
-// The Writing list with All / Case studies / Field notes filters.
+// The filter is kept in ?type= so a filtered list can be shared.
 export function WritingIndex({
   cases,
   notes,
@@ -29,6 +32,20 @@ export function WritingIndex({
     ['note', labels.notes, notes.length],
   ];
 
+  useEffect(() => {
+    const type = new URLSearchParams(window.location.search).get('type');
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (isFilter(type)) setFilter(type);
+  }, []);
+
+  const pick = (next: Filter) => {
+    setFilter(next);
+    const url = new URL(window.location.href);
+    if (next === 'all') url.searchParams.delete('type');
+    else url.searchParams.set('type', next);
+    window.history.replaceState(null, '', url);
+  };
+
   return (
     <>
       <div role="group" aria-label={labels.filterLabel} className="filter-row">
@@ -38,7 +55,7 @@ export function WritingIndex({
             type="button"
             aria-pressed={filter === id}
             className="filter-btn"
-            onClick={() => setFilter(id)}
+            onClick={() => pick(id)}
           >
             {label} <span className="opacity-70">{count}</span>
           </button>

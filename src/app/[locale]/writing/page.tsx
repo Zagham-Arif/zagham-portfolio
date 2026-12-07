@@ -8,6 +8,9 @@ import { postsOfKind } from 'lib/writing';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
+// Re-render daily so the © year in the footer stays current.
+export const revalidate = 86400;
+
 export async function generateMetadata({
   params,
 }: {

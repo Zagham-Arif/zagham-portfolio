@@ -1,24 +1,15 @@
+import { Avatar } from 'components/shell/Avatar';
 import { personalInfo } from 'lib/data';
 import { getTranslations } from 'next-intl/server';
-import Image from 'next/image';
 
-// Byline and call to action shown with every post.
-export async function AuthorCard({ className = '' }: { className?: string }) {
+export async function AuthorCard() {
   const t = await getTranslations('writing');
   const tNav = await getTranslations('home.nav');
 
   return (
-    <div className={`author card ${className}`}>
+    <div className="author card">
       <div className="flex items-center gap-3.5">
-        <span className="avatar">
-          <Image
-            src={personalInfo.avatarUrl}
-            alt={personalInfo.name}
-            width={58}
-            height={58}
-          />
-          <span className="avatar__dot" />
-        </span>
+        <Avatar />
         <span>
           <span className="block font-semibold">{t('byline')}</span>
           <span className="mono text-muted-ink uppercase">{tNav('role')}</span>
@@ -32,7 +23,7 @@ export async function AuthorCard({ className = '' }: { className?: string }) {
         className="btn btn--primary mt-4 w-full"
         href={personalInfo.bookingUrl || `mailto:${personalInfo.email}`}
       >
-        {t('cta')} →
+        {t('cta')} <span aria-hidden="true">→</span>
       </a>
     </div>
   );

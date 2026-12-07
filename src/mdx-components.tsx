@@ -1,23 +1,21 @@
 import { slugify } from 'lib/text';
 import type { MDXComponents } from 'mdx/types';
-import type { ReactNode } from 'react';
+import { isValidElement, type ReactNode } from 'react';
 
-// Components available inside src/content/writing/**/*.mdx. Typography comes
-// from `.prose` in globals.css; these only add ids and the reading-mode blocks.
-
+// Heading text including inline code and links, so ids match headingsOf's.
 const text = (node: ReactNode): string =>
   typeof node === 'string' || typeof node === 'number'
     ? String(node)
     : Array.isArray(node)
       ? node.map(text).join('')
-      : '';
+      : isValidElement<{ children?: ReactNode }>(node)
+        ? text(node.props.children)
+        : '';
 
-/** Shown in Plain English mode (the default). */
 function Plain({ children }: { children: ReactNode }) {
   return <div className="mode-plain">{children}</div>;
 }
 
-/** Shown in Engineering mode. */
 function Tech({ children }: { children: ReactNode }) {
   return <div className="mode-tech">{children}</div>;
 }
@@ -32,7 +30,13 @@ function Lesson({ label, children }: { label: string; children: ReactNode }) {
 }
 
 const components = {
-  h2: ({ children }) => <h2 id={slugify(text(children))}>{children}</h2>,
+  h2: ({ children }) => <h2 id={slugify(text(children).trim())}>{children}</h2>,
+  // tabIndex lets keyboard users scroll wide code.
+  pre: ({ children }) => (
+    <pre tabIndex={0} translate="no">
+      {children}
+    </pre>
+  ),
   a: ({ href = '', children }) =>
     href.startsWith('http') ? (
       <a href={href} target="_blank" rel="noopener noreferrer">

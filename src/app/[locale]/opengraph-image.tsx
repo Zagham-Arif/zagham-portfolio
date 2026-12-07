@@ -1,4 +1,4 @@
-import { avatarDataUrl, ogSize } from 'lib/og';
+import { avatarDataUrl, OgAvatar, ogSize } from 'lib/og';
 import { getTranslations } from 'next-intl/server';
 import { ImageResponse } from 'next/og';
 
@@ -78,7 +78,7 @@ export default async function OpengraphImage({
             overflow: 'hidden',
           }}
         >
-          <img src={avatar} width={268} height={268} alt="" />
+          <OgAvatar src={avatar} size={268} />
         </div>
       </div>
     </div>,

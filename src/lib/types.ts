@@ -18,8 +18,8 @@ export interface Experience {
     start: string;
     end: string | null;
   };
-  /** City and country, or "Remote". Rendered next to the date and used in JSON-LD. */
-  location: string;
+  /** Translation key; never a city name. */
+  locationKey: string;
   summaryKey: string;
   responsibilitiesKey: string;
   technologies: string[];

@@ -11,9 +11,9 @@ The homepage, top to bottom:
 1. **Nav**: section links (including Writing), a **Plain English / Engineering** switch, the ⌘K button, language, theme and "Hire me". Below 1024 px the links move into a full-screen menu (a native `popover`).
 2. **Hero**: photo avatar, headline, a short intro in both reading modes, booking and work buttons, and four count-up numbers.
 3. **"Try to break my system" console**: a simulated system (users → API → cache / queue → workers → DB, plus a third-party provider). Each of the three scenarios (traffic spike, provider outage, duplicate request) comes from a real project and shows the pattern that handles it. The console is labelled as a simulation.
-4. **Tech marquee**: logos scroll past and pause on hover.
+4. **Tech marquee**: logos loop continuously, pause on hover, and have a pause button (stopped entirely under reduced motion).
 5. **What I do**: four capability cards.
-6. **Work explorer**: three featured case studies, each with tabs, a problem / what I did / what changed story, an animated diagram, result tiles, a button that runs the matching console scenario, and a link to the full case study. Below it, a one-line list of the other projects, each with a mini architecture diagram (hidden on phones, where it was too small to read).
+6. **Work explorer**: three featured case studies, each with tabs, a problem / what I did / what changed story, an animated diagram, result tiles, a button that runs the matching console scenario, and a link to the full case study. Below it, six of the other projects (the first six in `projects` order; `HOME_ROWS` in `WorkSection.tsx`), each with a mini architecture diagram (hidden on phones, where it was too small to read), and a link to `/projects` for the rest.
 7. **Stack map**: skills grouped into Core, Strong and Familiar. Each skill opens a popover that lists where it was used and can filter the work section by it.
 8. **Experience timeline**: the line fills as you scroll and the current role is marked live.
 9. **Writing**: the newest case studies and field notes, linking to `/writing`.
@@ -21,6 +21,8 @@ The homepage, top to bottom:
 11. **Contact**: email with a copy button, booking, Upwork, LinkedIn, GitHub and a live local clock (UTC+5).
 
 More pages per locale: `/projects` (the explorer plus a table of every project), `/writing` (case studies and field notes), `/writing/<slug>` (one post, with its own share image and `BlogPosting` JSON-LD), `/contact` and a localized 404.
+
+A thin bar along the top shows while a page loads after a link click (mostly on slow connections; no animation library).
 
 **⌘K / Ctrl+K** opens a command menu from anywhere. You can copy the email, jump to a section, switch reading mode, theme or language, open a case study, go to Writing, or run a console demo.
 
@@ -68,12 +70,12 @@ src/
 │       ├── opengraph-image.tsx # Per-locale social image (also twitter-image.tsx)
 │       ├── not-found.tsx, [...rest]/
 ├── components/
-│   ├── shell/       # Nav, CommandMenu, ModeText, TechIcon (SVG sprite)
+│   ├── shell/       # Nav, CommandMenu, ModeText, Avatar, TechIcon (SVG sprite)
 │   ├── hero/        # Hero, CountUp
 │   ├── console/     # Console, SystemDiagram, simulation.ts (pure, tested)
 │   ├── home/        # Capabilities, Marquee, HowIWork, WritingTeaser, ContactBlock, SectionHead, SiteFooter
 │   ├── writing/     # PostCard, WritingIndex (filter island), AuthorCard, cards.ts
-│   ├── work/        # WorkSection, WorkExplorer, MiniDiagram, ArchiveTable, diagrams/
+│   ├── work/        # WorkSection, WorkExplorer, CaseStudyPanel (shared with posts), explorer-items.ts, MiniDiagram, ArchiveTable, diagrams/
 │   ├── stack/       # StackMap, SkillButton
 │   ├── timeline/    # Timeline, TimelineProgress
 │   └── contact/     # CopyEmail, LocalClock
@@ -81,7 +83,7 @@ src/
 │   ├── data.ts          # Personal info, projects, experience, education
 │   ├── case-studies.ts  # The three featured projects: scenario, KPIs, wiring
 │   ├── writing.ts       # Writing posts: slug, kind, related post, reading time
-│   ├── og.ts            # Share-image size and the avatar as a data URL
+│   ├── og.tsx           # Share-image size, cached avatar data URL, OgAvatar (photo or monogram)
 │   ├── stack.ts         # Skills and their tier; where each was used
 │   ├── skills.ts        # normalizeTech(): folds "React.js"/"ReactJS" → "react"
 │   ├── lanes.ts         # Sorts a project's tech into client / service / data lanes
@@ -116,8 +118,8 @@ public/images/              # avatar.webp (site) and avatar.jpg (share images, J
 
 All visible text is in `messages/en.json` and `messages/es.json`. Both files need the same key structure, and `yarn check-i18n` enforces it.
 
-- **Personal details, booking link, avatar, CV paths:** `personalInfo` in `src/lib/data.ts`. Empty `avatarUrl`, `bookingUrl` or `cvUrls` hide the related UI or fall back to something else (a "ZA" monogram, the contact section, no resume button). The share images read `public/images/avatar.jpg` directly.
-- **Projects and experience:** `projects` and `experiences` in `src/lib/data.ts`. `description`, `imageAlt` and the experience keys are translation keys, not literal text. Technology names are free text, and `normalizeTech()` folds the variants together, so a new alias may need an entry in `src/lib/skills.ts`.
+- **Personal details, booking link, avatar, CV paths:** `personalInfo` in `src/lib/data.ts`. Empty `avatarUrl`, `bookingUrl` or `cvUrls` hide the related UI or fall back to something else (a "ZA" monogram, the contact section, no resume button). `shareAvatarUrl` is the JPEG copy used by the share images and JSON-LD (the image renderer can't read WebP); empty drops the photo there too.
+- **Projects and experience:** `projects` and `experiences` in `src/lib/data.ts`. `description`, `imageAlt` and the experience keys (including `locationKey`) are translation keys, not literal text. Locations are "Remote" or a country, never a city. Technology names are free text, and `normalizeTech()` folds the variants together, so a new alias may need an entry in `src/lib/skills.ts`.
 - **Featured case studies:** `src/lib/case-studies.ts` (facts and wiring), copy under `caseStudies.<id>` in the messages, and the diagram in `src/components/work/diagrams/`. A KPI with `pending: true` shows a visible `*` until the number is confirmed. Numbers on this site are real and are not estimated.
 - **Skills:** the `tier` of a skill in `src/lib/stack.ts`. Its "where used" list is derived from `projects` and `experiences`.
 - **Plain / Engineering copy:** paired keys ending in `plain` and `tech`.

@@ -2,7 +2,6 @@ import createMDX from '@next/mdx';
 import createNextIntlPlugin from 'next-intl/plugin';
 
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
-// Writing posts are .mdx files imported by the /writing/[slug] route.
 const withMDX = createMDX();
 
 /** @type {import('next').NextConfig} */

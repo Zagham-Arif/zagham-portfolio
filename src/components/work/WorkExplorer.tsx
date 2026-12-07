@@ -1,7 +1,5 @@
 'use client';
 
-import { CountUp } from 'components/hero/CountUp';
-import { ModeText } from 'components/shell/ModeText';
 import { TechIcon } from 'components/shell/TechIcon';
 import type { CaseStudyId, ScenarioId } from 'lib/case-studies';
 import {
@@ -29,14 +27,14 @@ const subscribeWide = (onChange: () => void) => {
   mq.addEventListener('change', onChange);
   return () => mq.removeEventListener('change', onChange);
 };
-import { DIAGRAMS, type DiagramLabels } from './diagrams';
+import { CaseStudyPanel } from './CaseStudyPanel';
+import type { DiagramLabels } from './diagrams';
 import { MiniDiagram } from './MiniDiagram';
 
 type Dual = { plain: string; tech: string };
 
 export interface ExplorerItem {
   id: CaseStudyId;
-  /** The full write-up on /writing, when there is one. */
   href?: string;
   category: string;
   title: string;
@@ -80,10 +78,13 @@ export interface ExplorerLabels {
 export function WorkExplorer({
   items,
   rows,
+  rowLimit = Infinity,
   labels,
 }: {
   items: ExplorerItem[];
   rows: ProjectRow[];
+  /** Rows shown until a skill filter is active; the filter shows them all. */
+  rowLimit?: number;
   labels: ExplorerLabels;
 }) {
   const [current, setCurrent] = useState(0);
@@ -159,12 +160,6 @@ export function WorkExplorer({
   };
 
   const item = items[current];
-  const Diagram = DIAGRAMS[item.id];
-  const story = [
-    [labels.problem, item.problem],
-    [labels.did, item.did],
-    [labels.changed, item.changed],
-  ] as const;
 
   return (
     <>
@@ -217,69 +212,48 @@ export function WorkExplorer({
           className="explorer__panel card"
         >
           <div key={item.id} className="panel-in">
-            <div className="px-[30px] pt-7">
-              <span className="mono text-brand uppercase">{item.category}</span>
-              <h3 className="font-display mt-2.5 mb-[18px] text-[clamp(26px,3vw,34px)] leading-[1.05] font-extrabold tracking-tight">
-                {item.title}
-              </h3>
-              <div className="story">
-                {story.map(([label, text]) => (
-                  <div key={label}>
-                    <span className="mono">{label}</span>
-                    <ModeText plain={text.plain} tech={text.tech} />
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div className="cs-art">
-              <Diagram l={item.diagram} />
-            </div>
-            <dl className="kpis">
-              {item.kpis.map(kpi => (
-                <div key={kpi.label} className="kpi">
-                  <dt>{kpi.label}</dt>
-                  <dd>
-                    {/^\d+$/.test(kpi.value) ? (
-                      <CountUp value={Number(kpi.value)} />
-                    ) : (
-                      kpi.value
-                    )}
-                    {kpi.pending && <sup aria-hidden="true">*</sup>}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-            <div className="flex flex-wrap items-center justify-between gap-3 px-[30px] pt-5 pb-6">
-              <div className="flex flex-wrap gap-1.5">
-                {item.tags.map(tag => (
-                  <span key={tag.label} className="tag" translate="no">
-                    {tag.slug !== undefined && (
-                      <TechIcon slug={tag.slug} size={12} />
-                    )}
-                    {tag.label}
+            <CaseStudyPanel
+              item={item}
+              labels={labels}
+              header={
+                <>
+                  <span className="mono text-brand uppercase">
+                    {item.category}
                   </span>
-                ))}
-              </div>
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-                <button
-                  type="button"
-                  className="link text-brand text-sm font-semibold"
-                  onClick={() => tryIt(item.scenario)}
-                >
-                  {labels.tryIt} ↑
-                </button>
-                {item.href && (
-                  <Link href={item.href} className="btn btn--sm">
-                    {labels.readCase} →
-                  </Link>
-                )}
-              </div>
-            </div>
-            {item.kpis.some(k => k.pending) && (
-              <p className="mono text-faint px-[30px] pb-5">
-                * {labels.pendingNote}
-              </p>
-            )}
+                  <h3 className="font-display mt-2.5 mb-[18px] text-[clamp(26px,3vw,34px)] leading-[1.05] font-extrabold tracking-tight">
+                    {item.title}
+                  </h3>
+                </>
+              }
+              footer={
+                <div className="flex flex-wrap items-center justify-between gap-3 px-[clamp(16px,4vw,30px)] pt-5 pb-6">
+                  <div className="flex flex-wrap gap-1.5">
+                    {item.tags.map(tag => (
+                      <span key={tag.label} className="tag" translate="no">
+                        {tag.slug !== undefined && (
+                          <TechIcon slug={tag.slug} size={12} />
+                        )}
+                        {tag.label}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                    <button
+                      type="button"
+                      className="link text-brand text-sm font-semibold"
+                      onClick={() => tryIt(item.scenario)}
+                    >
+                      {labels.tryIt} ↑
+                    </button>
+                    {item.href && (
+                      <Link href={item.href} className="btn btn--sm">
+                        {labels.readCase} <span aria-hidden="true">→</span>
+                      </Link>
+                    )}
+                  </div>
+                </div>
+              }
+            />
           </div>
         </div>
       </div>
@@ -290,7 +264,7 @@ export function WorkExplorer({
             {labels.rowsTitle}
           </h3>
           <ul className="project-grid">
-            {rows.map(row => (
+            {(filter ? rows : rows.slice(0, rowLimit)).map(row => (
               <li
                 key={row.id}
                 className={`card project-card ${row.liveUrl ? 'lift' : ''} ${dim(row.technologies) ? 'is-dim' : ''}`}

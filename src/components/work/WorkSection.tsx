@@ -1,13 +1,14 @@
 import { SectionHead } from 'components/home/SectionHead';
 import { caseStudies } from 'lib/case-studies';
 import { projects } from 'lib/data';
-import { normalizeTech } from 'lib/skills';
 import { firstSentence } from 'lib/text';
-import { slugFor } from 'lib/stack';
-import { caseStudyPost, writingPath } from 'lib/writing';
 import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
-import { WorkExplorer, type ExplorerItem } from './WorkExplorer';
+import { explorerItems } from './explorer-items';
+import { WorkExplorer } from './WorkExplorer';
+
+// Projects listed on the home page; the rest are on /projects.
+const HOME_ROWS = 6;
 
 export async function WorkSection({
   locale,
@@ -20,33 +21,9 @@ export async function WorkSection({
   showRows?: boolean;
 }) {
   const t = await getTranslations('home.work');
-  const tc = await getTranslations('caseStudies');
   const tp = await getTranslations();
 
-  const items: ExplorerItem[] = caseStudies.map(cs => {
-    const project = projects.find(p => p.id === cs.projectId);
-    const technologies = project?.technologies ?? [];
-    const kpiLabels = tc.raw(`${cs.id}.kpis`) as string[];
-    const post = caseStudyPost(cs.id);
-    return {
-      id: cs.id,
-      href: post && writingPath(locale, post.slug),
-      scenario: cs.scenario,
-      category: tc(`${cs.id}.category`),
-      title: tc(`${cs.id}.title`),
-      result: tc(`${cs.id}.result`),
-      problem: tc.raw(`${cs.id}.problem`),
-      did: tc.raw(`${cs.id}.did`),
-      changed: tc.raw(`${cs.id}.changed`),
-      diagram: tc.raw(`${cs.id}.diagram`),
-      kpis: cs.kpis.map((k, i) => ({ ...k, label: kpiLabels[i] })),
-      technologies,
-      tags: technologies.map(label => {
-        const id = normalizeTech(label);
-        return { label, slug: slugFor(id) };
-      }),
-    };
-  });
+  const items = await explorerItems(locale);
 
   const featured = new Set(caseStudies.map(c => c.projectId));
   const rows = showRows
@@ -73,6 +50,7 @@ export async function WorkSection({
       <WorkExplorer
         items={items}
         rows={rows}
+        rowLimit={HOME_ROWS}
         labels={{
           problem: t('problem'),
           did: t('did'),

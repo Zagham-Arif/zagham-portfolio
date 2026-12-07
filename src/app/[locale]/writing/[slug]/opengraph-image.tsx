@@ -1,13 +1,23 @@
-import { avatarDataUrl, ogSize } from 'lib/og';
-import { postBySlug } from 'lib/writing';
+import { avatarDataUrl, OgAvatar, ogSize } from 'lib/og';
+import { locales } from 'i18n/config';
+import { postBySlug, posts } from 'lib/writing';
 import { getTranslations } from 'next-intl/server';
 import { ImageResponse } from 'next/og';
+import { notFound } from 'next/navigation';
 
 export const size = ogSize;
 export const contentType = 'image/png';
 export const alt = 'A case study or field note by Zagham Arif';
 
-// Social preview per post: kind, category, title, result and the byline.
+export const dynamicParams = false;
+
+// Image routes don't inherit the layout's locale params, so list both.
+export function generateStaticParams() {
+  return locales.flatMap(locale =>
+    posts.map(post => ({ locale, slug: post.slug }))
+  );
+}
+
 export default async function PostImage({
   params,
 }: {
@@ -15,10 +25,11 @@ export default async function PostImage({
 }) {
   const { locale, slug } = await params;
   const post = postBySlug(slug);
+  if (!post) notFound();
   const t = await getTranslations({ locale, namespace: 'writing' });
   const tNav = await getTranslations({ locale, namespace: 'home.nav' });
   const avatar = await avatarDataUrl();
-  const kind = t(post?.kind === 'note' ? 'noteLabel' : 'caseLabel');
+  const kind = t(post.kind === 'note' ? 'noteLabel' : 'caseLabel');
 
   return new ImageResponse(
     <div
@@ -61,13 +72,7 @@ export default async function PostImage({
           borderTop: '1px solid #1c2436',
         }}
       >
-        <img
-          src={avatar}
-          width={64}
-          height={64}
-          alt=""
-          style={{ borderRadius: 64 }}
-        />
+        <OgAvatar src={avatar} size={64} />
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           <span style={{ fontSize: 24, fontWeight: 700 }}>Zagham Arif</span>
           <span style={{ fontSize: 18, color: '#a3adc0' }}>{tNav('role')}</span>
