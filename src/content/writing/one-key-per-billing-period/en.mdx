@@ -1,0 +1,42 @@
+## The problem
+
+<Plain>
+
+Payments fail sometimes: a timeout, a network blip, a provider hiccup. The obvious fix is to try again. But if the first attempt actually went through and only the reply got lost, trying again charges the supporter twice.
+
+</Plain>
+
+<Tech>
+
+On a recurring-payments platform, charges run from a scheduled job and failed charges retry. A timeout does not tell you whether the charge went through. A naive retry after an ambiguous failure is exactly how double billing happens.
+
+</Tech>
+
+## The fix
+
+<Plain>
+
+Give every charge a name that can only exist once: this supporter, this billing period. Before charging, claim that name. If it is already taken, the charge already happened or is in progress, so do nothing. Afterwards, a check compares every charge with the records.
+
+</Plain>
+
+<Tech>
+
+Each charge gets an idempotency key made of the agreement and the billing period. The worker claims the key with an insert that does nothing on conflict, then passes the same key to the billing provider, so a retry is recognised as the same charge on both sides.
+
+```ts
+// Simplified. One key per agreement per billing period.
+const key = `${agreement.id}:${period.start}`;
+if (!(await charges.claim(key))) return; // already charged or in flight
+await billing.charge(agreement, { idempotencyKey: key });
+```
+
+A reconciliation job runs after each charge window and compares charges with the ledger, so anything unusual is found the same day.
+
+</Tech>
+
+<Lesson label="Takeaway">
+
+Retries are safe only when the retried thing has an identity. Decide what "the same charge" means before you write the retry.
+
+</Lesson>

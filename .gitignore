@@ -41,14 +41,10 @@ next-env.d.ts
 
 # Source images for project cards (originals kept out of the bundle)
 project-pics/
-# Local working material: temp design/research folders and briefs that name NDA clients.
 # Never commit these to the public repo.
-PORTFOLIO_UPDATE_BRIEF.md
-UPDATES_2026-09-18.md
-design-refs/
 .superpowers/
 .taste-skill/
-research_notes/
-reports/
-DESIGN-IS-*/
-graphify-out/
+docs
+# Private source material (career PDFs, raw photos); never commit to the public repo.
+/my-temp-pic/
+/Zagham Arif *.pdf

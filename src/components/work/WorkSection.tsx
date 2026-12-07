@@ -4,6 +4,7 @@ import { projects } from 'lib/data';
 import { normalizeTech } from 'lib/skills';
 import { firstSentence } from 'lib/text';
 import { slugFor } from 'lib/stack';
+import { caseStudyPost, writingPath } from 'lib/writing';
 import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 import { WorkExplorer, type ExplorerItem } from './WorkExplorer';
@@ -26,8 +27,10 @@ export async function WorkSection({
     const project = projects.find(p => p.id === cs.projectId);
     const technologies = project?.technologies ?? [];
     const kpiLabels = tc.raw(`${cs.id}.kpis`) as string[];
+    const post = caseStudyPost(cs.id);
     return {
       id: cs.id,
+      href: post && writingPath(locale, post.slug),
       scenario: cs.scenario,
       category: tc(`${cs.id}.category`),
       title: tc(`${cs.id}.title`),
@@ -75,6 +78,7 @@ export async function WorkSection({
           did: t('did'),
           changed: t('changed'),
           tryIt: t('tryIt'),
+          readCase: t('readCase'),
           pendingNote: t('pendingNote'),
           filterLabel: t.raw('filterLabel') as string,
           clearFilter: t('clearFilter'),

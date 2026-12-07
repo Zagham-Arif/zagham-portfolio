@@ -107,14 +107,11 @@ function personJsonLd(locale: string, description: string) {
     name: personalInfo.name,
     jobTitle: personalInfo.title,
     url: `${Links.siteUrl}/${locale}`,
+    image: `${Links.siteUrl}/images/avatar.jpg`,
     email: `mailto:${personalInfo.email}`,
     telephone: personalInfo.phone,
     description,
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'Lahore',
-      addressCountry: 'PK',
-    },
+    address: { '@type': 'PostalAddress', addressCountry: 'PK' },
     alumniOf: {
       '@type': 'CollegeOrUniversity',
       name: education[0].institution,

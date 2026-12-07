@@ -13,6 +13,7 @@ export async function SiteFooter() {
     { href: `/${locale}#work`, label: tNav('work') },
     { href: `/${locale}#skills`, label: tNav('skills') },
     { href: `/${locale}#experience`, label: tNav('experience') },
+    { href: `/${locale}/writing`, label: tNav('writing') },
     { href: `/${locale}#contact`, label: tNav('contact') },
     { href: `/${locale}/projects`, label: t('allProjects') },
   ];

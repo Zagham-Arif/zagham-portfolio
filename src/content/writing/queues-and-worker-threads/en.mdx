@@ -1,0 +1,46 @@
+## The setup
+
+PlayerTotals came to my team of four after another team had built everything inside one Next.js app. It fetched, stored and served live NBA, NFL and MLB stats at once, so pages lagged and scores went stale. I proposed a split: a separate server pulls the data on a schedule, and the web app only reads.
+
+## What broke
+
+<Plain>
+
+Splitting the work out created a new problem. Fetch runs could overlap, and the heavy number crunching ran on the same server that answered the app. That server handles requests one at a time on its main thread, so while it crunched stats, visitors had to wait.
+
+</Plain>
+
+<Tech>
+
+Node.js runs JavaScript on a single main thread. With CPU-heavy stats processing on the same event loop as the API, every processing burst blocked request handling, and overlapping cron runs made the bursts worse.
+
+</Tech>
+
+## The fix
+
+<Plain>
+
+The fetch jobs went into queues, so they run in order instead of piling up. The heavy work moved onto separate worker threads, so the main thread stays free to answer the app.
+
+</Plain>
+
+<Tech>
+
+Fetch jobs go into Redis queues, and processing runs on a pool of Node.js worker threads, off the main thread.
+
+```ts
+// Simplified. Cron enqueues; worker threads do the heavy work.
+cron.schedule('*/5 * * * *', () => statsQueue.add({ league }));
+statsQueue.process(job => workerPool.run(job.data)); // worker_threads
+// the main thread only serves API requests
+```
+
+Recent data sits in a Redis hot window and versioned history goes to MongoDB.
+
+</Tech>
+
+<Lesson label="Takeaway">
+
+Separate ingestion from serving early, and keep heavy processing off the thread that answers requests. Queues give the work an order; worker threads give it somewhere else to run.
+
+</Lesson>

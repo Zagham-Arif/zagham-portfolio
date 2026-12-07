@@ -14,6 +14,7 @@ import {
 } from 'lib/events';
 import { stackLanes, type Lane } from 'lib/lanes';
 import { usesSkill } from 'lib/skills';
+import Link from 'next/link';
 import {
   useEffect,
   useRef,
@@ -35,6 +36,8 @@ type Dual = { plain: string; tech: string };
 
 export interface ExplorerItem {
   id: CaseStudyId;
+  /** The full write-up on /writing, when there is one. */
+  href?: string;
   category: string;
   title: string;
   result: string;
@@ -65,6 +68,7 @@ export interface ExplorerLabels {
   did: string;
   changed: string;
   tryIt: string;
+  readCase: string;
   pendingNote: string;
   filterLabel: string;
   clearFilter: string;
@@ -256,13 +260,20 @@ export function WorkExplorer({
                   </span>
                 ))}
               </div>
-              <button
-                type="button"
-                className="link text-brand text-sm font-semibold"
-                onClick={() => tryIt(item.scenario)}
-              >
-                {labels.tryIt} ↑
-              </button>
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                <button
+                  type="button"
+                  className="link text-brand text-sm font-semibold"
+                  onClick={() => tryIt(item.scenario)}
+                >
+                  {labels.tryIt} ↑
+                </button>
+                {item.href && (
+                  <Link href={item.href} className="btn btn--sm">
+                    {labels.readCase} →
+                  </Link>
+                )}
+              </div>
             </div>
             {item.kpis.some(k => k.pending) && (
               <p className="mono text-faint px-[30px] pb-5">

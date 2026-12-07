@@ -1,8 +1,8 @@
 {
   "seo": {
     "title": "Zagham Arif | Ingeniero Full-Stack Senior, Node.js y AWS",
-    "description": "Ingeniero full-stack senior en Lahore, Pakistán, con más de 5 años en Node.js, TypeScript, React, Next.js y AWS. Arquitectura backend, pipelines de datos y pagos.",
-    "keywords": "Ingeniero Full-Stack Senior, Desarrollador Node.js, TypeScript, NestJS, React, Next.js, Python, FastAPI, PostgreSQL, Redis, AWS, Terraform, Arquitectura Backend, Integración de Pagos, Desarrollador Remoto, Lahore Pakistán",
+    "description": "Ingeniero full-stack sénior en remoto (UTC+5) con más de 5 años en Node.js, TypeScript, React, Next.js y AWS. Arquitectura backend, pipelines de datos y pagos.",
+    "keywords": "Ingeniero Full-Stack Senior, Desarrollador Node.js, TypeScript, NestJS, React, Next.js, Python, FastAPI, PostgreSQL, Redis, AWS, Terraform, Arquitectura Backend, Integración de Pagos, Desarrollador Remoto, Remoto UTC+5",
     "personDescription": "Ingeniero full-stack sénior especializado en arquitectura backend, pipelines de datos y sistemas de pago con Node.js, TypeScript y AWS."
   },
   "projectsPage": {
@@ -11,7 +11,7 @@
   },
   "contact": {
     "metaTitle": "Contacto | Zagham Arif, Ingeniero de Software Full-Stack Senior",
-    "metaDescription": "Contacta con Zagham Arif, ingeniero full-stack senior en Lahore, Pakistán, para trabajo remoto por contrato o a tiempo completo en Node.js, TypeScript, React, Next.js y AWS."
+    "metaDescription": "Contacta con Zagham Arif, ingeniero full-stack sénior en remoto (UTC+5), para trabajo remoto por contrato o a tiempo completo en Node.js, TypeScript, React, Next.js y AWS."
   },
   "notFound": {
     "title": "404 - Página No Encontrada",
@@ -180,6 +180,7 @@
       "work": "Trabajo",
       "skills": "Habilidades",
       "experience": "Experiencia",
+      "writing": "Artículos",
       "contact": "Contacto",
       "modeLabel": "Cómo leer este sitio",
       "plain": "Lenguaje sencillo",
@@ -192,11 +193,13 @@
       "plainShort": "Simple",
       "techShort": "Técnico",
       "mainNav": "Principal",
-      "skip": "Saltar al contenido"
+      "skip": "Saltar al contenido",
+      "menu": "Menú",
+      "menuLabel": "Menú del sitio"
     },
     "hero": {
       "greeting": "Hola, soy Zagham",
-      "available": "Disponible para proyectos y puestos · Lahore, UTC+5",
+      "available": "Disponible para proyectos y puestos · Remoto, UTC+5",
       "headline": "Tú traes el problema. Yo diseño el sistema.",
       "lede": {
         "plain": "Construyo los sistemas que no se ven pero mantienen tu producto rápido, fiable y seguro con tus datos, y los entrego en el plazo que necesitas, aunque el primer día no esté todo claro.",
@@ -368,6 +371,7 @@
       "did": "Lo que hice",
       "changed": "Lo que cambió",
       "tryIt": "Ver este patrón en la consola en vivo",
+      "readCase": "Leer el caso completo",
       "pendingNote": "Cifra pendiente de confirmar",
       "filterLabel": "Mostrando trabajo que usó {skill}",
       "clearFilter": "Quitar",
@@ -435,12 +439,18 @@
       "earlier": {
         "title": "Software Engineer · Associate Software Engineer",
         "companies": "SKUPREME · Homeats · Memberhood Inc. · GulzarSoft",
-        "where": "Remoto: EE. UU., DE, TR · Gujrat, PK",
+        "where": "Remoto: EE. UU., DE, TR · PK",
         "summary": "Paneles, tiendas online y APIs para productos de cadena de suministro, comida y membresías"
       }
     },
+    "writing": {
+      "kicker": "05 / Artículos",
+      "title": "Notas desde producción",
+      "intro": "La versión larga de los problemas de arriba, y notas cortas sobre fallos concretos y cómo los resolví.",
+      "all": "Todos los artículos"
+    },
     "how": {
-      "kicker": "05 / Cómo trabajo",
+      "kicker": "06 / Cómo trabajo",
       "title": "Cómo es trabajar conmigo",
       "steps": {
         "find": {
@@ -458,7 +468,7 @@
       }
     },
     "contact": {
-      "kicker": "06 / Contacto",
+      "kicker": "07 / Contacto",
       "title": "¿Tienes un backend que tiene que aguantar?",
       "body": "Proyectos freelance, rescates de backend o un puesto sénior en remoto. Cuéntame qué estás construyendo.",
       "book": "Reserva una llamada de 20 min",
@@ -469,7 +479,7 @@
       "linkedin": "LinkedIn",
       "github": "GitHub",
       "localTime": "Hora local",
-      "city": "Lahore"
+      "city": "Remoto"
     },
     "footer": {
       "rights": "© {year} Zagham Arif",
@@ -502,6 +512,7 @@
         "work": "Ir a Trabajo",
         "skills": "Ir a Habilidades",
         "experience": "Ir a Experiencia",
+        "writing": "Ir a Artículos",
         "contact": "Ir a Contacto",
         "plain": "Cambiar a lenguaje sencillo",
         "tech": "Cambiar a detalle de ingeniería",
@@ -549,7 +560,7 @@
       }
     },
     "donations": {
-      "category": "Pagos · migración en vivo · líder de equipo",
+      "category": "Pagos · migración en vivo",
       "title": "Recurring Donations Platform",
       "result": "0 caídas · 0 datos perdidos",
       "problem": {
@@ -557,12 +568,12 @@
         "tech": "Plataforma de pagos recurrentes en vivo migrando a un nuevo backend basado en Postgres y a otro proveedor de autenticación. Sin acceso a producción (tokens de pago en la BD), un esquema de CMS que no se podía exportar directamente y un cron de cobro diario a las 5 AM."
       },
       "did": {
-        "plain": "Planifiqué y ensayé cada paso primero en una copia de pruebas, y lideré al equipo como manager, desarrollador y contacto con el cliente.",
+        "plain": "Planifiqué y ensayé cada paso primero en una copia de pruebas, y después hice la migración yo mismo, trabajando directamente con el cliente.",
         "tech": "Scripts de extracción vía la API del CMS, con módulos referenciados, medios y tokens, ensayados en staging. Autenticación migrada; el cron protegido durante el cambio."
       },
       "changed": {
-        "plain": "La migración fue fluida. Los donantes no notaron nada y el equipo recibió un bonus.",
-        "tech": "0 caídas, 0 datos perdidos, 0 tokens expuestos, 0 cobros perdidos. Bonus para el equipo."
+        "plain": "La migración fue fluida y los donantes no notaron nada.",
+        "tech": "0 caídas, 0 datos perdidos, 0 tokens expuestos, 0 cobros perdidos."
       },
       "kpis": ["caídas", "registros perdidos", "cobros perdidos"],
       "diagram": {
@@ -607,6 +618,67 @@
         "redisSub": "ventana caliente",
         "mongoSub": "historial completo",
         "fans": "fans"
+      }
+    }
+  },
+  "writing": {
+    "metaTitle": "Artículos | Zagham Arif, ingeniero full-stack sénior",
+    "metaDescription": "Casos de estudio y notas desde sistemas en producción: una migración de pagos en vivo, AWS serverless, datos deportivos en directo, colas y worker threads. Primero en lenguaje sencillo, con una vista técnica.",
+    "kicker": "Artículos",
+    "title": "Notas desde producción",
+    "intro": "La versión larga de los problemas de mi página de inicio, y notas cortas sobre fallos concretos y cómo los resolví. Siempre el mismo camino: el problema, lo que hice y lo que cambió.",
+    "filterLabel": "Filtrar artículos",
+    "all": "Todo",
+    "cases": "Casos de estudio",
+    "notes": "Notas",
+    "caseLabel": "Caso de estudio",
+    "noteLabel": "Nota",
+    "minutes": "{minutes} min de lectura",
+    "back": "Artículos",
+    "onThisPage": "En esta página",
+    "relatedCase": "El caso completo",
+    "relatedNote": "Nota relacionada",
+    "nextCase": "Siguiente caso",
+    "nextNote": "Siguiente nota",
+    "read": "Leer",
+    "modeHint": {
+      "plain": "Estás leyendo la versión en lenguaje sencillo. Cambia a Ingeniería arriba para ver el detalle técnico.",
+      "tech": "Estás leyendo la versión de ingeniería. Cambia a Lenguaje sencillo arriba para la historia corta."
+    },
+    "byline": "Escrito por Zagham Arif",
+    "ctaTitle": "¿Tienes un sistema que necesita este cuidado?",
+    "ctaBody": "Migraciones, pagos, pipelines de datos y rescates de backend. Cuéntame qué estás construyendo.",
+    "cta": "Reserva una llamada de 20 min",
+    "posts": {
+      "live-donations-migration": {
+        "category": "Pagos · migración en vivo",
+        "title": "Migrar una plataforma de donaciones en vivo sin perder un solo cobro",
+        "summary": "Los donantes recibían cobros programados mientras se movían los datos, los accesos y las APIs.",
+        "result": "0 caídas · 0 datos perdidos · 0 cobros perdidos"
+      },
+      "safety-hierarchy-precompute": {
+        "category": "Empresa · AWS serverless",
+        "title": "Sacar un árbol de empresas de 30 niveles del camino de cada petición",
+        "summary": "Árboles de empresas de 20 a 30 niveles tardaban de 3 a 4 minutos en cargar y a menudo fallaban.",
+        "result": "~30 % menos coste de infraestructura"
+      },
+      "playertotals-live-stats": {
+        "category": "Datos deportivos · equipo de 4",
+        "title": "Estadísticas deportivas frescas con límites de peticiones estrictos",
+        "summary": "Una sola app obtenía, guardaba y servía las estadísticas a la vez, así que las páginas iban lentas y los resultados se quedaban viejos.",
+        "result": "Datos con 2–3 min como máximo"
+      },
+      "one-key-per-billing-period": {
+        "category": "Pagos",
+        "title": "Una clave por periodo de cobro: cómo un reintento nunca cobra dos veces",
+        "summary": "Los cobros dobles nacen en los reintentos. Una clave por acuerdo y periodo los evita.",
+        "result": "Ningún donante cobrado dos veces"
+      },
+      "queues-and-worker-threads": {
+        "category": "Node.js · Redis",
+        "title": "Colas y worker threads: la app sigue respondiendo mientras cargan los datos",
+        "summary": "El procesamiento pesado en el hilo principal de Node hacía esperar a la app. Las colas y los worker threads lo resolvieron.",
+        "result": "Hilo principal libre para peticiones"
       }
     }
   }

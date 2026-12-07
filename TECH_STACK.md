@@ -4,14 +4,15 @@ This file lists what the site runs on and why each piece is there. The rule behi
 
 ## Runtime
 
-| Package           | Version | Role                                                             |
-| ----------------- | ------- | ---------------------------------------------------------------- |
-| Next.js           | 16      | App Router, static prerendering, `next/font`, `next/og`, Proxy   |
-| React / React DOM | 19      | Server Components by default; client components only for islands |
-| next-intl         | 4.x     | `[locale]` routing, server and client translations               |
-| next-themes       | 0.4     | Light / dark / system theme on `html.dark`, no flash             |
-| simple-icons      | 16      | Tech logo paths, imported by name so only the used ones ship     |
-| lucide-react      | 1.x     | A few UI icons (play, pause, reset, sun, moon)                   |
+| Package           | Version | Role                                                               |
+| ----------------- | ------- | ------------------------------------------------------------------ |
+| Next.js           | 16      | App Router, static prerendering, `next/font`, `next/og`, Proxy     |
+| React / React DOM | 19      | Server Components by default; client components only for islands   |
+| next-intl         | 4.x     | `[locale]` routing, server and client translations                 |
+| next-themes       | 0.4     | Light / dark / system theme on `html.dark`, no flash               |
+| simple-icons      | 16      | Tech logo paths, imported by name so only the used ones ship       |
+| lucide-react      | 1.x     | A few UI icons (play, pause, reset, sun, moon, menu, close)        |
+| @next/mdx         | 16      | Writing posts as `.mdx`, with `@mdx-js/loader` and `@mdx-js/react` |
 
 That is the whole dependency list. There is no UI kit, animation library, form library or CMS.
 

@@ -1,0 +1,77 @@
+## La situación
+
+<Plain>
+
+Un producto de donaciones en vivo necesitaba una base nueva. Su backend se había quedado atrás, y el cambio tenía que hacerse mientras los donantes recibían cobros programados. Un hueco era una donación perdida. Un error podía cobrar dos veces a alguien.
+
+Fui el único ingeniero del proyecto y trabajé directamente con el cliente en el alcance, la arquitectura y las entregas.
+
+</Plain>
+
+<Tech>
+
+Una plataforma de pagos recurrentes en vivo tenía que pasar a un nuevo backend basado en Postgres y a otro proveedor de autenticación. Las tablas antiguas usaban formatos generados al azar, el esquema del CMS no se podía exportar directamente y los tokens de pago estaban en la base de datos, así que no tenía acceso a producción. Un cron cobraba los acuerdos de facturación cada día a las 5 AM.
+
+Fui el único ingeniero y definí el alcance directamente con el cliente.
+
+</Tech>
+
+## Restricciones
+
+- El cobro diario de las 5 AM no se podía saltar ni pausar.
+- Un cobro fallido tenía que reintentarse sin convertirse nunca en un segundo cobro.
+- Los accesos cambiaban a la vez, así que cada donante tenía que conservar el suyo.
+- Los datos de pago estuvieron protegidos todo el tiempo, con seguridad a nivel de fila en el sistema nuevo.
+
+## Enfoque y compromisos
+
+<Plain>
+
+Una pausa larga habría saltado un cobro. Tener los dos sistemas funcionando en paralelo durante semanas habría duplicado los sitios donde registrar un cobro dos veces. Elegí un cambio corto, con scripts, ensayado hasta que fuera aburrido y programado para terminar antes del cobro de la mañana.
+
+</Plain>
+
+<Tech>
+
+Una pausa larga habría saltado un cobro, y escribir en los dos sistemas durante semanas habría duplicado los sitios donde registrar un cobro. Elegí una migración corta con scripts: extracción por la API del CMS con módulos referenciados, medios y tokens, ensayada en staging y con datos de prueba, y una copia de producción programada para terminar antes del cron.
+
+Cada cobro lleva una clave por acuerdo y periodo, así que un reintento es el mismo cobro, no uno nuevo:
+
+```ts
+// Simplificado. Una clave por acuerdo y periodo de cobro.
+const key = `${agreement.id}:${period.start}`;
+if (!(await charges.claim(key))) return; // ya cobrado o en curso
+await billing.charge(agreement, { idempotencyKey: key });
+```
+
+Después de cada ejecución, un proceso de conciliación compara cada cobro con el registro.
+
+</Tech>
+
+## La migración
+
+1. Escribí scripts que limpiaron las tablas con formatos aleatorios.
+2. Los ensayé con datos de prueba hasta una ejecución limpia.
+3. Programé la copia de producción para terminar antes del cobro.
+4. Reconstruí las APIs en Next.js y TypeScript sobre Deno, y cambié el tráfico.
+5. Revisé el siguiente cobro programado y concilié cada cargo.
+
+## Resultado
+
+<Plain>
+
+Nada se cayó, nada se perdió y nadie pagó dos veces. Por el camino, el framework pasó de Next.js 13 a la última versión.
+
+</Plain>
+
+<Tech>
+
+0 caídas, 0 registros perdidos, 0 tokens expuestos y 0 cobros programados perdidos. Next.js pasó de la 13 a la 14 y después a la última versión.
+
+</Tech>
+
+<Lesson label="Lección">
+
+El momento importó tanto como el código. Ensaya con datos de prueba, migra alrededor del cobro y revisa los trabajos programados después del cambio.
+
+</Lesson>

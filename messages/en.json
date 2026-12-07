@@ -1,8 +1,8 @@
 {
   "seo": {
     "title": "Zagham Arif | Senior Full-Stack Software Engineer | Node.js, TypeScript, React, Next.js, AWS",
-    "description": "Senior full-stack engineer in Lahore, Pakistan with 5+ years in Node.js, TypeScript, React, Next.js and AWS. Backend architecture, data pipelines and payments.",
-    "keywords": "Senior Full-Stack Software Engineer, Node.js Developer, TypeScript, NestJS, React, Next.js, Python, FastAPI, PostgreSQL, Redis, AWS, Terraform, Backend Architecture, Payment Integration, Remote Contract Developer, Lahore Pakistan",
+    "description": "Remote senior full-stack engineer (UTC+5) with 5+ years in Node.js, TypeScript, React, Next.js and AWS. Backend architecture, data pipelines and payments.",
+    "keywords": "Senior Full-Stack Software Engineer, Node.js Developer, TypeScript, NestJS, React, Next.js, Python, FastAPI, PostgreSQL, Redis, AWS, Terraform, Backend Architecture, Payment Integration, Remote Contract Developer, Remote UTC+5",
     "personDescription": "Senior full-stack engineer specializing in backend architecture, data pipelines and payment systems with Node.js, TypeScript and AWS."
   },
   "projectsPage": {
@@ -11,7 +11,7 @@
   },
   "contact": {
     "metaTitle": "Contact | Zagham Arif, Senior Full-Stack Software Engineer",
-    "metaDescription": "Get in touch with Zagham Arif, a senior full-stack engineer in Lahore, Pakistan, about remote contract or full-time work in Node.js, TypeScript, React, Next.js and AWS."
+    "metaDescription": "Get in touch with Zagham Arif, a remote senior full-stack engineer (UTC+5), about remote contract or full-time work in Node.js, TypeScript, React, Next.js and AWS."
   },
   "notFound": {
     "title": "404 - Page Not Found",
@@ -180,6 +180,7 @@
       "work": "Work",
       "skills": "Skills",
       "experience": "Experience",
+      "writing": "Writing",
       "contact": "Contact",
       "modeLabel": "How to read this site",
       "plain": "Plain English",
@@ -192,11 +193,13 @@
       "plainShort": "Plain",
       "techShort": "Tech",
       "mainNav": "Main",
-      "skip": "Skip to content"
+      "skip": "Skip to content",
+      "menu": "Menu",
+      "menuLabel": "Site menu"
     },
     "hero": {
       "greeting": "Hi, I'm Zagham",
-      "available": "Available for projects and roles · Lahore, UTC+5",
+      "available": "Available for projects and roles · Remote, UTC+5",
       "headline": "You bring the problem. I'll figure out the system.",
       "lede": {
         "plain": "I build the behind-the-scenes systems that keep products fast, reliable and safe with your data, and I deliver them on the timeline you need, even when the full picture isn't clear on day one.",
@@ -368,6 +371,7 @@
       "did": "What I did",
       "changed": "What changed",
       "tryIt": "See this pattern in the live console",
+      "readCase": "Read the full case study",
       "pendingNote": "Number being confirmed",
       "filterLabel": "Showing work that used {skill}",
       "clearFilter": "Clear",
@@ -435,12 +439,18 @@
       "earlier": {
         "title": "Software Engineer · Associate Software Engineer",
         "companies": "SKUPREME · Homeats · Memberhood Inc. · GulzarSoft",
-        "where": "Remote: US, DE, TR · Gujrat, PK",
+        "where": "Remote: US, DE, TR · PK",
         "summary": "Dashboards, storefronts and APIs for supply-chain, food and membership products"
       }
     },
+    "writing": {
+      "kicker": "05 / Writing",
+      "title": "Notes from production",
+      "intro": "The long version of the problems above, plus short notes on single bugs and how I fixed them.",
+      "all": "All writing"
+    },
     "how": {
-      "kicker": "05 / How I work",
+      "kicker": "06 / How I work",
       "title": "What working with me is like",
       "steps": {
         "find": {
@@ -458,7 +468,7 @@
       }
     },
     "contact": {
-      "kicker": "06 / Contact",
+      "kicker": "07 / Contact",
       "title": "Got a backend that needs to hold up?",
       "body": "Freelance projects, backend rescues, or a senior remote role. Tell me what you're building.",
       "book": "Book a 20-min call",
@@ -469,7 +479,7 @@
       "linkedin": "LinkedIn",
       "github": "GitHub",
       "localTime": "Local time",
-      "city": "Lahore"
+      "city": "Remote"
     },
     "footer": {
       "rights": "© {year} Zagham Arif",
@@ -502,6 +512,7 @@
         "work": "Go to Work",
         "skills": "Go to Skills",
         "experience": "Go to Experience",
+        "writing": "Go to Writing",
         "contact": "Go to Contact",
         "plain": "Switch to Plain English",
         "tech": "Switch to Engineering detail",
@@ -545,7 +556,7 @@
       }
     },
     "donations": {
-      "category": "Payments · live migration · team lead",
+      "category": "Payments · live migration",
       "title": "Recurring Donations Platform",
       "result": "0 downtime · 0 data loss",
       "problem": {
@@ -553,12 +564,12 @@
         "tech": "Live recurring-payments platform moving to a new Postgres-based backend and auth provider. No production access (payment tokens in the DB), a CMS schema that could not be exported directly, and a daily 5 AM charge cron."
       },
       "did": {
-        "plain": "Planned and rehearsed every step on a test copy first, and led the team as manager, developer and client contact.",
+        "plain": "Planned and rehearsed every step on a test copy first, then ran the move myself, working directly with the client.",
         "tech": "Extraction scripts through the CMS API, covering referenced modules, media and tokens, rehearsed on staging. Auth migrated; the cron guarded through cutover."
       },
       "changed": {
-        "plain": "The move went smoothly. Donors never noticed, and the team earned a bonus.",
-        "tech": "0 downtime, 0 data loss, 0 tokens exposed, 0 missed charge runs. Team bonus."
+        "plain": "The move went smoothly, and donors never noticed.",
+        "tech": "0 downtime, 0 data loss, 0 tokens exposed, 0 missed charge runs."
       },
       "kpis": ["downtime", "records lost", "missed charge runs"],
       "diagram": {
@@ -599,6 +610,67 @@
         "redisSub": "hot window",
         "mongoSub": "full history",
         "fans": "fans"
+      }
+    }
+  },
+  "writing": {
+    "metaTitle": "Writing | Zagham Arif, Senior Full-Stack Software Engineer",
+    "metaDescription": "Case studies and field notes from production systems: a live payments migration, AWS serverless, live sports data, queues and worker threads. Plain English first, with an engineering view.",
+    "kicker": "Writing",
+    "title": "Notes from production",
+    "intro": "The long version of the problems on my home page, plus short notes on single bugs and how I fixed them. Same path every time: the problem, what I did, what changed.",
+    "filterLabel": "Filter writing",
+    "all": "All",
+    "cases": "Case studies",
+    "notes": "Field notes",
+    "caseLabel": "Case study",
+    "noteLabel": "Field note",
+    "minutes": "{minutes} min read",
+    "back": "Writing",
+    "onThisPage": "On this page",
+    "relatedCase": "The full case study",
+    "relatedNote": "Related field note",
+    "nextCase": "Next case study",
+    "nextNote": "Next field note",
+    "read": "Read",
+    "modeHint": {
+      "plain": "You are reading the Plain English version. Switch to Engineering at the top for the technical detail.",
+      "tech": "You are reading the Engineering version. Switch to Plain English at the top for the short story."
+    },
+    "byline": "Written by Zagham Arif",
+    "ctaTitle": "Have a system that needs this kind of care?",
+    "ctaBody": "Migrations, payments, data pipelines and backend rescues. Tell me what you are building.",
+    "cta": "Book a 20-min call",
+    "posts": {
+      "live-donations-migration": {
+        "category": "Payments · live migration",
+        "title": "Moving a live donations platform without missing a charge",
+        "summary": "Supporters were charged on a schedule the whole time the data, the logins and the APIs moved.",
+        "result": "0 downtime · 0 data loss · 0 missed runs"
+      },
+      "safety-hierarchy-precompute": {
+        "category": "Enterprise · AWS serverless",
+        "title": "Taking a 30-level company tree out of the request path",
+        "summary": "Company trees 20 to 30 levels deep took 3 to 4 minutes to load and often timed out.",
+        "result": "~30% lower infrastructure cost"
+      },
+      "playertotals-live-stats": {
+        "category": "Sports data · team of 4",
+        "title": "Fresh sports stats under strict rate limits",
+        "summary": "One app fetched, stored and served live stats at once, so pages lagged and scores went stale.",
+        "result": "Stats at most 2–3 min old"
+      },
+      "one-key-per-billing-period": {
+        "category": "Payments",
+        "title": "One key per billing period: how a retried charge never bills twice",
+        "summary": "Retries are where double charges come from. One key per agreement and period stops them.",
+        "result": "No supporter billed twice"
+      },
+      "queues-and-worker-threads": {
+        "category": "Node.js · Redis",
+        "title": "Queues and worker threads: keeping the app responsive while the data loads",
+        "summary": "Heavy processing on the main Node thread made the app wait. Queues and worker threads fixed it.",
+        "result": "Main thread free for requests"
       }
     }
   }

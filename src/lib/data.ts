@@ -8,11 +8,11 @@ export const personalInfo = {
   title: 'Senior Full-Stack Software Engineer',
   email: 'zaghamarif@gmail.com',
   phone: '+92 314 7585435',
-  location: 'Lahore, Pakistan',
+  location: 'Remote (UTC+5)',
   // TODO(zagham): re-add anonymized CV PDFs to public/ and restore these paths.
   // The hero CV buttons stay hidden while both values are empty.
-  // TODO(zagham): add a square photo to public/ and set its path; the hero shows a "ZA" monogram until then.
-  avatarUrl: '',
+  // Square headshot; also drawn into the share images and the Person JSON-LD.
+  avatarUrl: '/images/avatar.webp',
   // TODO(zagham): Cal.com / Calendly link; "Book a call" falls back to the contact section while empty.
   bookingUrl: '',
   cvUrls: {
@@ -198,7 +198,7 @@ export const experiences: Experience[] = [
     title: 'experiencesData.xavor.title',
     company: 'experiencesData.xavor.company',
     duration: { start: '2025-05', end: '2025-07' },
-    location: 'Lahore, Pakistan',
+    location: 'Pakistan (US client)',
     summaryKey: 'experiencesData.xavor.summary',
     responsibilitiesKey: 'experiencesData.xavor.responsibilities',
     technologies: [
@@ -223,7 +223,7 @@ export const experiences: Experience[] = [
     title: 'experiencesData.hashlogics.title',
     company: 'experiencesData.hashlogics.company',
     duration: { start: '2022-08', end: '2025-02' },
-    location: 'Lahore, Pakistan',
+    location: 'Pakistan',
     summaryKey: 'experiencesData.hashlogics.summary',
     responsibilitiesKey: 'experiencesData.hashlogics.responsibilities',
     technologies: [
@@ -294,7 +294,7 @@ export const experiences: Experience[] = [
       start: '2021-02',
       end: '2022-02',
     },
-    location: 'Gujrat, Pakistan',
+    location: 'Pakistan',
     summaryKey: 'experiencesData.gulzarsoft.summary',
     responsibilitiesKey: 'experiencesData.gulzarsoft.responsibilities',
     technologies: ['Node.js', 'React.js', 'MySQL', 'MongoDB', 'REST APIs'],
@@ -310,6 +310,6 @@ export const education: Education[] = [
     degree: 'Bachelor of Software Engineering',
     institution: 'University of Gujrat, Hafiz Hayat Campus',
     duration: { start: '2016', end: '2020' },
-    location: 'Gujrat, Pakistan',
+    location: 'Pakistan',
   },
 ];
