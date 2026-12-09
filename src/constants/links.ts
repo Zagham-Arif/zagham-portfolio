@@ -6,3 +6,5 @@ export const Links = {
   linkedIn: 'https://www.linkedin.com/in/zagham-arif',
   discord: 'https://discord.com/users/zagham_arif',
 };
+
+export const newTab = { target: '_blank', rel: 'noopener noreferrer' } as const;

@@ -18,7 +18,7 @@ The homepage, top to bottom:
 8. **Experience timeline**: the line fills as you scroll and the current role is marked live.
 9. **Writing**: the newest case studies and field notes, linking to `/writing`.
 10. **How I work**: three steps.
-11. **Contact**: email with a copy button, booking, Upwork, LinkedIn, GitHub and a live local clock (UTC+5).
+11. **Contact**: a message form that emails through Resend, email with a copy button, a Calendly booking link, Upwork, LinkedIn, GitHub and a live local clock (UTC+5).
 
 More pages per locale: `/projects` (the explorer plus a table of every project), `/writing` (case studies and field notes), `/writing/<slug>` (one post, with its own share image and `BlogPosting` JSON-LD), `/contact` and a localized 404.
 
@@ -78,11 +78,13 @@ src/
 │   ├── work/        # WorkSection, WorkExplorer, CaseStudyPanel (shared with posts), explorer-items.ts, MiniDiagram, ArchiveTable, diagrams/
 │   ├── stack/       # StackMap, SkillButton
 │   ├── timeline/    # Timeline, TimelineProgress
-│   └── contact/     # CopyEmail, LocalClock
+│   └── contact/     # ContactForm, Turnstile, CopyEmail, LocalClock
 ├── lib/
 │   ├── data.ts          # Personal info, projects, experience, education
 │   ├── case-studies.ts  # The three featured projects: scenario, KPIs, wiring
 │   ├── writing.ts       # Writing posts: slug, kind, related post, reading time
+│   ├── contact-form.ts   # Contact form limits, types and validation (shared by client and server)
+│   ├── contact-action.ts # Server action: validates the form and sends it through the Resend API
 │   ├── og.tsx           # Share-image size, cached avatar data URL, OgAvatar (photo or monogram)
 │   ├── stack.ts         # Skills and their tier; where each was used
 │   ├── skills.ts        # normalizeTech(): folds "React.js"/"ReactJS" → "react"
@@ -104,7 +106,7 @@ public/images/              # avatar.webp (site) and avatar.jpg (share images, J
 
 ## How it's built
 
-**Server first, small client islands.** Every section renders on the server, so crawlers and visitors without JavaScript get the full content. Only interactive pieces are client components: the console, work explorer, skill popovers, ⌘K, nav controls, count-ups, clock, copy button and timeline progress. The islands don't share a React provider. They send typed `CustomEvent`s on `window` (`lib/events.ts`), so the stack map can filter the work section and the explorer can run a console scenario.
+**Server first, small client islands.** Every section renders on the server, so crawlers and visitors without JavaScript get the full content. Only interactive pieces are client components: the console, work explorer, skill popovers, ⌘K, nav controls, count-ups, clock, copy button, contact form and timeline progress. The islands don't share a React provider. They send typed `CustomEvent`s on `window` (`lib/events.ts`), so the stack map can filter the work section and the explorer can run a console scenario.
 
 **Two reading modes without a re-render.** `ModeText` outputs both the Plain and the Engineering version of a passage, and CSS on `html[data-mode]` shows one of them. An inline script in `<head>` applies the saved mode before first paint. The page reads correctly before hydration and with storage blocked, and the switch never flashes.
 
@@ -143,6 +145,29 @@ All visible text is in `messages/en.json` and `messages/es.json`. Both files nee
 ## Deployment
 
 Hosted on Vercel and deployed from `main`. Any host that runs Next.js 16 on Node 22 works.
+
+The contact form needs these environment variables (in `.env.local` locally, and in the Vercel project settings):
+
+| Variable                           | Required                                                                                                    | Default                             |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| `RESEND_API_KEY`                   | Yes. Without it the form says it couldn't send and shows the email address instead.                         | none                                |
+| `RESEND_API_URL`                   | Yes. Resend's send-email endpoint.                                                                          | none                                |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY`   | Yes in production. Without it no bot check is shown, and production refuses to send.                        | none                                |
+| `NEXT_PUBLIC_TURNSTILE_SCRIPT_URL` | Yes in production. Cloudflare's Turnstile script with `?render=explicit`. Without it no bot check is shown. | none                                |
+| `TURNSTILE_SECRET_KEY`             | Yes in production. Development skips the check when it's empty.                                             | none                                |
+| `TURNSTILE_VERIFY_URL`             | Yes in production. Cloudflare's Turnstile siteverify endpoint.                                              | none                                |
+| `CONTACT_TO_EMAIL`                 | No                                                                                                          | `personalInfo.email`                |
+| `CONTACT_FROM_EMAIL`               | No. Set it once a domain is verified in Resend.                                                             | `Portfolio <onboarding@resend.dev>` |
+
+Until a domain is verified, Resend only delivers mail sent from `onboarding@resend.dev` to the email address the Resend account was created with. Messages arrive with the visitor's address as Reply-To.
+
+Spam protection, in the order the server action applies it (`src/lib/contact-action.ts`):
+
+1. **Honeypot:** a hidden `website` field. Bots that fill it get a fake "sent".
+2. **Time trap:** forms sent less than 3 seconds after they appeared get a fake "sent".
+3. **Field rules:** lengths, a valid email, no links in the name and at most 3 in the message.
+4. **Rate limit:** 3 sent messages per IP per hour, counted in memory per server instance.
+5. **Cloudflare Turnstile:** the server checks every token with Cloudflare. The widget only shows a checkbox when Cloudflare is unsure, and its script loads only when the form is near the screen. Create a widget at dash.cloudflare.com → Turnstile, with `zagham-portfolio.vercel.app` and `localhost` as hostnames.
 
 ## Contact
 

@@ -65,4 +65,4 @@ That is the whole dependency list. There is no UI kit, animation library, form l
 
 ## Removed in the 2026 redesign
 
-These were in the Next.js 14 version and are gone: Framer Motion, shadcn/ui and Radix, react-icons, React Hook Form + Zod and the Formspree contact form (contact is now email and booking first), the Lottie splash screen, the custom cursor and the project slider.
+These were in the Next.js 14 version and are gone: Framer Motion, shadcn/ui and Radix, react-icons, React Hook Form + Zod and the Formspree contact form (the new form is a server action that sends through Resend), the Lottie splash screen, the custom cursor and the project slider.

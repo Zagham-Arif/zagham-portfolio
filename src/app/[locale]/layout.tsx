@@ -140,7 +140,12 @@ export default async function LocaleLayout({
   // Client islands only read these namespaces; the rest stays on the server.
   const home = all.home as Record<string, unknown>;
   const messages = {
-    home: { nav: home.nav, console: home.console, cmdk: home.cmdk },
+    home: {
+      nav: home.nav,
+      console: home.console,
+      cmdk: home.cmdk,
+      contact: { form: (home.contact as Record<string, unknown>).form },
+    },
     caseStudies: all.caseStudies,
   };
 
@@ -151,6 +156,7 @@ export default async function LocaleLayout({
       </head>
       <body
         className={`site ${display.variable} ${body.variable} ${code.variable} antialiased`}
+        suppressHydrationWarning
       >
         <script
           type="application/ld+json"
