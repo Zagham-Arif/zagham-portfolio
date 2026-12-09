@@ -494,8 +494,8 @@
     },
     "contact": {
       "kicker": "07 / Contacto",
-      "title": "¿Tienes un backend que tiene que aguantar?",
-      "body": "Proyectos freelance, rescates de backend o un puesto sénior en remoto. Cuéntame qué estás construyendo.",
+      "title": "¿Algo que construir, arreglar o lanzar?",
+      "body": "Frontend, backend, despliegues o una segunda opinión sobre tu arquitectura. Trabajo freelance, un puesto sénior en remoto o simplemente una charla técnica: cuéntame en qué estás trabajando.",
       "book": "Reserva una llamada de 20 min",
       "upwork": "Contrátame en Upwork",
       "email": "Correo",
@@ -504,7 +504,42 @@
       "linkedin": "LinkedIn",
       "github": "GitHub",
       "localTime": "Hora local",
-      "city": "Remoto"
+      "city": "Remoto",
+      "form": {
+        "title": "Envía un mensaje",
+        "topic": "¿De qué se trata? (opcional)",
+        "topics": {
+          "frontend": "Frontend",
+          "backend": "Backend",
+          "deployment": "DevOps",
+          "architecture": "Arquitectura",
+          "other": "Otra cosa"
+        },
+        "name": "Nombre",
+        "email": "Correo",
+        "emailPlaceholder": "tu@empresa.com",
+        "message": "Mensaje",
+        "messagePlaceholder": "En qué estás trabajando y dónde te has atascado…",
+        "send": "Enviar mensaje",
+        "sending": "Enviando…",
+        "sentTitle": "Mensaje enviado. ¡Gracias!",
+        "sentBody": "Te responderé pronto al correo que me diste.",
+        "failed": {
+          "send": "No se pudo enviar tu mensaje. Escríbeme a",
+          "verify": "No pudimos confirmar que no eres un bot. Recarga la página e inténtalo de nuevo, o escríbeme a",
+          "limit": "Ya has enviado varios mensajes. Inténtalo de nuevo en una hora, o escríbeme a"
+        },
+        "errors": {
+          "required": "Este campo es obligatorio.",
+          "email": "Escribe un correo válido.",
+          "tooShort": "Escribe un poco más, por favor.",
+          "tooLong": "Es demasiado largo.",
+          "noLinks": "No incluyas enlaces en tu nombre.",
+          "tooManyLinks": "Incluye 3 enlaces como máximo."
+        },
+        "resetIn": "Volverás al formulario en {seconds} s",
+        "sendAnother": "Enviar otro mensaje"
+      }
     },
     "footer": {
       "rights": "© {year} Zagham Arif",
@@ -674,7 +709,7 @@
     },
     "byline": "Escrito por Zagham Arif",
     "ctaTitle": "¿Tienes un sistema que necesita este cuidado?",
-    "ctaBody": "Migraciones, pagos, pipelines de datos y rescates de backend. Cuéntame qué estás construyendo.",
+    "ctaBody": "Frontend, backend, despliegues o una segunda opinión sobre arquitectura. Cuéntame en qué estás trabajando.",
     "cta": "Reserva una llamada de 20 min",
     "posts": {
       "live-donations-migration": {

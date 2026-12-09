@@ -1,6 +1,7 @@
+import { ContactForm } from 'components/contact/ContactForm';
 import { CopyEmail } from 'components/contact/CopyEmail';
 import { LocalClock } from 'components/contact/LocalClock';
-import { Links } from 'constants/links';
+import { Links, newTab } from 'constants/links';
 import { personalInfo } from 'lib/data';
 import { getTranslations } from 'next-intl/server';
 
@@ -23,7 +24,7 @@ export async function ContactBlock({
   return (
     <section id="contact" className="home-section">
       <div className="contact">
-        <div>
+        <div className="contact__intro">
           <span className="kicker mono text-lime">{t('kicker')}</span>
           <Heading className="display mt-3.5 mb-4 text-[clamp(40px,5vw,66px)] leading-[0.95]">
             {t('title')}
@@ -33,6 +34,7 @@ export async function ContactBlock({
             <a
               className="btn btn--primary"
               href={personalInfo.bookingUrl || `mailto:${personalInfo.email}`}
+              {...(personalInfo.bookingUrl ? newTab : {})}
             >
               {t('book')} →
             </a>
@@ -46,13 +48,18 @@ export async function ContactBlock({
             </a>
           </div>
         </div>
-        <div className="contact__card">
+        <ContactForm
+          email={personalInfo.email}
+          headingLevel={headingLevel === 1 ? 2 : 3}
+        />
+        <div className="contact__card contact__details">
           <div className="contact__row">
             <div>
               <div className="contact__k">{t('email')}</div>
               <a
                 className="contact__v link"
                 href={`mailto:${personalInfo.email}`}
+                translate="no"
               >
                 {personalInfo.email}
               </a>
@@ -73,7 +80,9 @@ export async function ContactBlock({
             >
               <div>
                 <div className="contact__k">{r.k}</div>
-                <div className="contact__v">{r.v}</div>
+                <div className="contact__v" translate="no">
+                  {r.v}
+                </div>
               </div>
               <span aria-hidden="true">↗</span>
             </a>

@@ -13,8 +13,7 @@ export const personalInfo = {
   avatarUrl: '/images/avatar.webp',
   // JPEG for share images and JSON-LD (the image renderer can't read WebP).
   shareAvatarUrl: '/images/avatar.jpg',
-  // TODO(zagham): Cal.com / Calendly link; "Book a call" falls back to the contact section while empty.
-  bookingUrl: '',
+  bookingUrl: 'https://calendly.com/zaghamarif',
   // TODO(zagham): re-add anonymized CV PDFs to public/ and restore these paths.
   // The hero CV buttons stay hidden while both values are empty.
   cvUrls: {

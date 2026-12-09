@@ -494,8 +494,8 @@
     },
     "contact": {
       "kicker": "07 / Contact",
-      "title": "Got a backend that needs to hold up?",
-      "body": "Freelance projects, backend rescues, or a senior remote role. Tell me what you're building.",
+      "title": "Something to build, fix or ship?",
+      "body": "Frontend, backend, deployments or a second opinion on your architecture. Freelance work, a senior remote role, or just a technical chat: tell me what you're working on.",
       "book": "Book a 20-min call",
       "upwork": "Hire me on Upwork",
       "email": "Email",
@@ -504,7 +504,42 @@
       "linkedin": "LinkedIn",
       "github": "GitHub",
       "localTime": "Local time",
-      "city": "Remote"
+      "city": "Remote",
+      "form": {
+        "title": "Send a message",
+        "topic": "What's it about? (optional)",
+        "topics": {
+          "frontend": "Frontend",
+          "backend": "Backend",
+          "deployment": "DevOps",
+          "architecture": "Architecture",
+          "other": "Something else"
+        },
+        "name": "Name",
+        "email": "Email",
+        "emailPlaceholder": "you@company.com",
+        "message": "Message",
+        "messagePlaceholder": "What you're working on, and where you're stuck…",
+        "send": "Send message",
+        "sending": "Sending…",
+        "sentTitle": "Message sent. Thank you!",
+        "sentBody": "I'll reply to the email you gave me soon.",
+        "failed": {
+          "send": "Your message couldn't be sent. Please email me at",
+          "verify": "We couldn't confirm you're not a bot. Refresh the page and try again, or email me at",
+          "limit": "You've sent a few messages already. Please try again in an hour, or email me at"
+        },
+        "errors": {
+          "required": "This field is required.",
+          "email": "Enter a valid email address.",
+          "tooShort": "Please write a little more.",
+          "tooLong": "This is too long.",
+          "noLinks": "Please leave links out of your name.",
+          "tooManyLinks": "Please keep it to 3 links or fewer."
+        },
+        "resetIn": "Back to the form in {seconds}s",
+        "sendAnother": "Send another message"
+      }
     },
     "footer": {
       "rights": "© {year} Zagham Arif",
@@ -666,7 +701,7 @@
     },
     "byline": "Written by Zagham Arif",
     "ctaTitle": "Have a system that needs this kind of care?",
-    "ctaBody": "Migrations, payments, data pipelines and backend rescues. Tell me what you are building.",
+    "ctaBody": "Frontend, backend, deployments or a second opinion on architecture. Tell me what you're working on.",
     "cta": "Book a 20-min call",
     "posts": {
       "live-donations-migration": {

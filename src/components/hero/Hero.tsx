@@ -1,4 +1,5 @@
 import { Console } from 'components/console/Console';
+import { newTab } from 'constants/links';
 import { Avatar } from 'components/shell/Avatar';
 import { ModeText } from 'components/shell/ModeText';
 import { experiences, personalInfo, projects } from 'lib/data';
@@ -83,6 +84,7 @@ export async function Hero() {
           <a
             className="btn btn--primary"
             href={personalInfo.bookingUrl || '#contact'}
+            {...(personalInfo.bookingUrl ? newTab : {})}
           >
             {t('book')} →
           </a>

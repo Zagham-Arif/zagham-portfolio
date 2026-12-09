@@ -1,3 +1,4 @@
+import { newTab } from 'constants/links';
 import { Avatar } from 'components/shell/Avatar';
 import { personalInfo } from 'lib/data';
 import { getTranslations } from 'next-intl/server';
@@ -22,6 +23,7 @@ export async function AuthorCard() {
       <a
         className="btn btn--primary mt-4 w-full"
         href={personalInfo.bookingUrl || `mailto:${personalInfo.email}`}
+        {...(personalInfo.bookingUrl ? newTab : {})}
       >
         {t('cta')} <span aria-hidden="true">→</span>
       </a>
