@@ -1,0 +1,77 @@
+## The situation
+
+<Plain>
+
+A live donation product needed new foundations. Its old backend had fallen behind, and the move had to happen while real supporters were being charged on a schedule. A gap meant a missed donation. A mistake could charge someone twice.
+
+I was the only engineer on it, working directly with the client on scope, architecture and releases.
+
+</Plain>
+
+<Tech>
+
+A live recurring-payments platform had to move to a new Postgres-based backend and a new auth provider. The old tables used randomly generated formats, the CMS schema could not be exported directly, and payment tokens lived in the database, so I had no production access. A cron job charged billing agreements every day at 5 AM.
+
+I was the sole engineer, scoping directly with the client.
+
+</Tech>
+
+## Constraints
+
+- The daily 5 AM charge run could not be skipped or paused.
+- A failed charge had to retry without ever becoming a second charge.
+- Logins moved at the same time, so every supporter had to keep their access.
+- Payment data stayed protected the whole way, with row-level security on the new side.
+
+## Approach and trade-offs
+
+<Plain>
+
+A long freeze would have skipped a charge run. Running both systems side by side for weeks would have doubled the places a charge could be recorded twice. So I went for a short, scripted move, practised until it was boring, and timed to finish before the morning charge run.
+
+</Plain>
+
+<Tech>
+
+A long freeze would have skipped a charge run, and dual writes for weeks would have doubled the places a charge could be recorded. I chose a short scripted cutover: extraction scripts through the CMS API covering referenced modules, media and tokens, rehearsed on staging and dummy data, and a production pull timed to land before the cron.
+
+Every charge carries one key per agreement per billing period, so a retry is the same charge, not a new one:
+
+```ts
+// Simplified. One key per agreement per billing period.
+const key = `${agreement.id}:${period.start}`;
+if (!(await charges.claim(key))) return; // already charged or in flight
+await billing.charge(agreement, { idempotencyKey: key });
+```
+
+A reconciliation job then checks every charge against the ledger after each run.
+
+</Tech>
+
+## The cutover
+
+1. Wrote migration scripts that cleaned up the randomly formatted tables.
+2. Rehearsed them on dummy data until a full run came out clean.
+3. Timed the production pull to finish before the charge run.
+4. Rebuilt the APIs on Next.js and TypeScript on Deno, then switched traffic.
+5. Watched the next scheduled run and reconciled every charge.
+
+## Result
+
+<Plain>
+
+Nothing went down, nothing was lost, and nobody was charged twice. The client rewarded the work with a bonus, and the framework moved from Next.js 13 to the latest version along the way.
+
+</Plain>
+
+<Tech>
+
+0 downtime, 0 records lost, 0 tokens exposed and 0 missed charge runs. Next.js went from 13 to 14 and then to the latest version, and the client paid a bonus for the migration.
+
+</Tech>
+
+<Lesson label="Lesson">
+
+Timing mattered as much as code. Rehearse on dummy data, migrate around the charge window, and check the scheduled jobs after cutover.
+
+</Lesson>

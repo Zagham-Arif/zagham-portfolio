@@ -1,0 +1,42 @@
+## El problema
+
+<Plain>
+
+Los pagos a veces fallan: un tiempo de espera, un corte de red, un fallo del proveedor. La solución obvia es reintentar. Pero si el primer intento sí se cobró y solo se perdió la respuesta, reintentar cobra dos veces al donante.
+
+</Plain>
+
+<Tech>
+
+En una plataforma de pagos recurrentes, los cobros salen de un trabajo programado y los fallidos se reintentan. Un tiempo de espera no te dice si el cobro se hizo. Un reintento ingenuo tras un fallo ambiguo es justo como nacen los cobros dobles.
+
+</Tech>
+
+## La solución
+
+<Plain>
+
+Dale a cada cobro un nombre que solo pueda existir una vez: este donante, este periodo. Antes de cobrar, reserva ese nombre. Si ya está ocupado, el cobro ya se hizo o está en curso, así que no hagas nada. Después, una revisión compara cada cobro con los registros.
+
+</Plain>
+
+<Tech>
+
+Cada cobro lleva una clave de idempotencia formada por el acuerdo y el periodo de cobro. El proceso reserva la clave con una inserción que no hace nada si ya existe, y pasa la misma clave al proveedor de cobros, así un reintento se reconoce como el mismo cobro en ambos lados.
+
+```ts
+// Simplificado. Una clave por acuerdo y periodo de cobro.
+const key = `${agreement.id}:${period.start}`;
+if (!(await charges.claim(key))) return; // ya cobrado o en curso
+await billing.charge(agreement, { idempotencyKey: key });
+```
+
+Un proceso de conciliación se ejecuta después de cada ventana de cobro y compara los cobros con el registro, así cualquier anomalía aparece el mismo día.
+
+</Tech>
+
+<Lesson label="Conclusión">
+
+Un reintento solo es seguro si lo que reintentas tiene identidad. Decide qué significa "el mismo cobro" antes de escribir el reintento.
+
+</Lesson>

@@ -1,0 +1,46 @@
+## El punto de partida
+
+PlayerTotals llegó a mi equipo de cuatro después de que otro equipo lo construyera todo dentro de una sola app de Next.js. Obtenía, guardaba y servía estadísticas en directo de la NBA, la NFL y la MLB a la vez, así que las páginas iban lentas y los resultados se quedaban viejos. Propuse separarlo: un servidor aparte descarga los datos con una programación fija y la web solo lee.
+
+## Qué falló
+
+<Plain>
+
+Separar el trabajo creó un problema nuevo. Las descargas podían solaparse, y los cálculos pesados se hacían en el mismo servidor que atendía la app. Ese servidor atiende las peticiones de una en una en su hilo principal, así que mientras calculaba, los visitantes esperaban.
+
+</Plain>
+
+<Tech>
+
+Node.js ejecuta JavaScript en un único hilo principal. Con el procesamiento intensivo de estadísticas en el mismo event loop que la API, cada ráfaga de cálculo bloqueaba las peticiones, y los crons solapados lo empeoraban.
+
+</Tech>
+
+## La solución
+
+<Plain>
+
+Las descargas pasaron a colas, así se ejecutan en orden en vez de amontonarse. El trabajo pesado se movió a hilos de trabajo separados, así el hilo principal queda libre para atender la app.
+
+</Plain>
+
+<Tech>
+
+Las descargas van a colas de Redis y el procesamiento se ejecuta en un pool de worker threads de Node.js, fuera del hilo principal.
+
+```ts
+// Simplificado. El cron encola; los worker threads hacen el trabajo pesado.
+cron.schedule('*/5 * * * *', () => statsQueue.add({ league }));
+statsQueue.process(job => workerPool.run(job.data)); // worker_threads
+// el hilo principal solo atiende peticiones de la API
+```
+
+Los datos recientes viven en una ventana caliente de Redis y el historial versionado va a MongoDB.
+
+</Tech>
+
+<Lesson label="Conclusión">
+
+Separa la ingesta del servicio pronto, y mantén el procesamiento pesado fuera del hilo que atiende las peticiones. Las colas dan orden al trabajo; los worker threads le dan otro sitio donde ejecutarse.
+
+</Lesson>

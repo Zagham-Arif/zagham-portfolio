@@ -1,0 +1,39 @@
+## The problem
+
+<Plain>
+
+Picture a conveyor belt feeding a packing station. If the belt runs faster than the packers can pack, boxes pile up until something falls over. A data feed is the same: if you read records faster than the database can save them, they pile up in memory and the whole intake slows down or crashes.
+
+</Plain>
+
+<Tech>
+
+On the retail price-auditing backend, each run pulled more than 2 million records from an external feed. Reading is cheap; inserting is not. Without a limit, records read faster than they could be written pile up in memory, and a single slow write stalls everything behind it.
+
+</Tech>
+
+## The fix
+
+<Plain>
+
+Let the slow side set the pace. Records wait in a queue, a fixed number of workers save them in parallel, and new records are only pulled in when a worker has room. Nothing piles up, and one slow save no longer holds up the rest.
+
+</Plain>
+
+<Tech>
+
+Backpressure: the producer only pulls more work when the consumers have capacity. Cron jobs push the feed into Redis job queues; a fixed pool of Node.js worker threads takes jobs and does batched inserts in parallel. Concurrency is bounded by the pool size, so memory stays flat and a slow write only delays its own batch.
+
+```ts
+// Simplified. A bounded pool pulls from the queue; the queue absorbs bursts.
+const pool = new WorkerPool({ size: WORKERS }); // worker_threads
+feedQueue.process(WORKERS, job => pool.run(job.data)); // never more than WORKERS in flight
+```
+
+</Tech>
+
+<Lesson label="Takeaway">
+
+Throughput is set by the slowest step. Bound the work in flight to what that step can take, and let a queue hold the rest.
+
+</Lesson>

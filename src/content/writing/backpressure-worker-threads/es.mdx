@@ -1,0 +1,39 @@
+## El problema
+
+<Plain>
+
+Imagina una cinta transportadora que alimenta un puesto de empaquetado. Si la cinta va más rápido de lo que los empaquetadores pueden empaquetar, las cajas se acumulan hasta que algo se cae. Un feed de datos funciona igual: si lees registros más rápido de lo que la base de datos puede guardarlos, se acumulan en memoria y toda la entrada se frena o se cae.
+
+</Plain>
+
+<Tech>
+
+En el backend de auditoría de precios, cada ejecución traía más de 2 millones de registros de un feed externo. Leer es barato; insertar no. Sin un límite, los registros leídos más rápido de lo que se escriben se acumulan en memoria, y una sola escritura lenta frena todo lo que viene detrás.
+
+</Tech>
+
+## La solución
+
+<Plain>
+
+Deja que el lado lento marque el ritmo. Los registros esperan en una cola, un número fijo de trabajadores los guarda en paralelo, y solo se traen registros nuevos cuando un trabajador tiene hueco. Nada se acumula, y un guardado lento ya no frena al resto.
+
+</Plain>
+
+<Tech>
+
+Backpressure: el productor solo trae más trabajo cuando los consumidores tienen capacidad. Los crons llevan el feed a colas de trabajos en Redis; un pool fijo de worker threads de Node.js toma los trabajos y hace inserciones por lotes en paralelo. La concurrencia está limitada por el tamaño del pool, así la memoria se mantiene estable y una escritura lenta solo retrasa su propio lote.
+
+```ts
+// Simplificado. Un pool limitado toma trabajos de la cola; la cola absorbe los picos.
+const pool = new WorkerPool({ size: WORKERS }); // worker_threads
+feedQueue.process(WORKERS, job => pool.run(job.data)); // nunca más de WORKERS en curso
+```
+
+</Tech>
+
+<Lesson label="Conclusión">
+
+El rendimiento lo marca el paso más lento. Limita el trabajo en curso a lo que ese paso puede aceptar, y deja que una cola guarde el resto.
+
+</Lesson>

@@ -1,0 +1,51 @@
+## The situation
+
+<Plain>
+
+CivaSource helps buyers find products to source. It reads large product catalogs, uses AI to match the same product across suppliers, and works out whether it is worth selling. The matching worked, but it was too slow at the volumes buyers needed, so results arrived late.
+
+</Plain>
+
+<Tech>
+
+CivaSource scrapes large product catalogs, matches products across sources with AI, and analyses profitability. AI-assisted matching was too slow at volume: processing ran one item at a time, so throughput capped well below what buyers needed.
+
+</Tech>
+
+## What I did
+
+<Plain>
+
+I built the scraping and processing services so many products are handled at the same time instead of one after another, with a queue keeping the work in order. I also built the product management and login services, and guided the team on the design while writing code alongside them.
+
+</Plain>
+
+<Tech>
+
+- Moved processing to Python asyncio, so scraping and matching run concurrently instead of sequentially.
+- Put a Redis queue between scraping and matching, with Redis caching for repeated lookups.
+- Built the AI product matching and profitability analysis services.
+- Exposed product management and authentication through FastAPI endpoints.
+- Gave the team technical guidance alongside hands-on work.
+
+</Tech>
+
+## Result
+
+<Plain>
+
+Processing became about 50% faster, and the system can now extract up to 1,000 products a minute.
+
+</Plain>
+
+<Tech>
+
+Around 50% faster processing and up to 1,000 products extracted per minute with asyncio and Redis caching.
+
+</Tech>
+
+<Lesson label="Lesson">
+
+When the work is mostly waiting on the network, concurrency beats a faster machine. Make the waits overlap, and put a queue in front of the expensive step.
+
+</Lesson>

@@ -1,0 +1,59 @@
+## The situation
+
+<Plain>
+
+A US retailer was building a mobile app that staff use in the store aisle to check prices. The prices came from a very large external data feed, far too big and too slow for a phone to ask directly. I was brought in on contract to design the backend from scratch, working with the client's senior team leads in the US.
+
+</Plain>
+
+<Tech>
+
+A mobile-first retail price-auditing product needed a backend over an external data feed with millions of records per run. The feed could not be queried per request from the app. I designed the backend from scratch on a short contract, working directly with the client's senior team leads in the US.
+
+</Tech>
+
+## Constraints
+
+- The feed was too large to serve directly; the app needed fast, paged answers.
+- Ingestion had to keep running even when the database was slow to accept writes.
+- The infrastructure had to be repeatable, so the team could deploy it without me.
+- The API needed proper auth, validation and docs the client team could build against.
+
+## Approach and trade-offs
+
+<Plain>
+
+Instead of the app asking the feed, the backend fetches the feed on a schedule, prepares the data, and keeps a fast copy ready. The app only ever reads that copy, a page at a time. The heavy lifting runs in separate workers, so the part that answers the app stays quick.
+
+</Plain>
+
+<Tech>
+
+Cron jobs pull the feed into Redis job queues. Node.js worker threads process and insert the records in parallel, with backpressure so a slow write never stalls ingestion. Redis also handles caching and pagination, so the mobile client reads paginated, filterable, sortable data from the REST API instead of the source.
+
+- REST API in Node.js, Express, TypeScript and TypeORM.
+- Docker on AWS ECS Fargate, the whole environment in Terraform.
+- Okta for auth, Zod for request validation, Swagger for the API docs.
+- Datadog logging through FireLens sidecars, GitLab CI/CD for releases.
+
+</Tech>
+
+## Result
+
+<Plain>
+
+Every run moves more than 2 million records, and the app gets fast answers from them. The setup can be deployed again the same way, and I onboarded the junior developers onto it before the contract ended.
+
+</Plain>
+
+<Tech>
+
+2M+ records cached and paginated on every run, on infrastructure the team can deploy repeatably from Terraform. Ingestion failures show up in Datadog instead of failing silently. Junior developers were onboarded and their pull requests reviewed before I left.
+
+</Tech>
+
+<Lesson label="Lesson">
+
+When the source is too big to ask directly, don't make the app wait for it. Ingest on a schedule, let the slow side set the pace, and serve a prepared copy.
+
+</Lesson>

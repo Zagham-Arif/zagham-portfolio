@@ -1,0 +1,59 @@
+## La situación
+
+<Plain>
+
+Un minorista de EE. UU. estaba creando una app móvil que el personal usa en el pasillo de la tienda para revisar precios. Los precios venían de un feed de datos externo enorme, demasiado grande y lento para que un móvil lo consultara directamente. Me contrataron para diseñar el backend desde cero, trabajando con los responsables técnicos sénior del cliente en EE. UU.
+
+</Plain>
+
+<Tech>
+
+Un producto móvil de auditoría de precios para retail necesitaba un backend sobre un feed de datos externo con millones de registros por ejecución. La app no podía consultar el feed en cada petición. Diseñé el backend desde cero en un contrato corto, trabajando directamente con los responsables técnicos sénior del cliente en EE. UU.
+
+</Tech>
+
+## Restricciones
+
+- El feed era demasiado grande para servirlo directamente; la app necesitaba respuestas rápidas y paginadas.
+- La ingesta tenía que seguir funcionando aunque la base de datos tardara en aceptar escrituras.
+- La infraestructura tenía que ser repetible, para que el equipo pudiera desplegarla sin mí.
+- La API necesitaba autenticación, validación y documentación sobre la que el equipo del cliente pudiera trabajar.
+
+## Enfoque y compromisos
+
+<Plain>
+
+En lugar de que la app consultara el feed, el backend lo descarga con una programación fija, prepara los datos y mantiene una copia rápida lista. La app solo lee esa copia, página a página. El trabajo pesado se hace en procesos aparte, así la parte que responde a la app sigue siendo rápida.
+
+</Plain>
+
+<Tech>
+
+Los crons llevan el feed a colas de trabajos en Redis. Los worker threads de Node.js procesan e insertan los registros en paralelo, con backpressure para que una escritura lenta nunca frene la ingesta. Redis también se encarga de la caché y la paginación, así el cliente móvil lee datos paginados, filtrables y ordenables desde la API REST en lugar de la fuente.
+
+- API REST en Node.js, Express, TypeScript y TypeORM.
+- Docker en AWS ECS Fargate, con todo el entorno en Terraform.
+- Okta para la autenticación, Zod para validar peticiones y Swagger para la documentación.
+- Logs en Datadog mediante sidecars de FireLens, y GitLab CI/CD para las entregas.
+
+</Tech>
+
+## Resultado
+
+<Plain>
+
+Cada ejecución mueve más de 2 millones de registros, y la app obtiene respuestas rápidas a partir de ellos. El entorno se puede volver a desplegar igual, y formé a los desarrolladores júnior en él antes de terminar el contrato.
+
+</Plain>
+
+<Tech>
+
+Más de 2M de registros en caché y paginados en cada ejecución, sobre una infraestructura que el equipo puede desplegar de forma repetible desde Terraform. Los fallos de ingesta aparecen en Datadog en lugar de fallar en silencio. Incorporé a los desarrolladores júnior y revisé sus pull requests antes de irme.
+
+</Tech>
+
+<Lesson label="Lección">
+
+Cuando la fuente es demasiado grande para consultarla directamente, no hagas esperar a la app. Ingiere con una programación fija, deja que el lado lento marque el ritmo y sirve una copia preparada.
+
+</Lesson>

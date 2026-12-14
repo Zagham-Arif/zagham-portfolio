@@ -1,0 +1,766 @@
+{
+  "seo": {
+    "title": "Zagham Arif | Senior Full-Stack Engineer, Node.js & AWS",
+    "description": "Remote senior full-stack engineer (UTC+5) with 5+ years in Node.js, TypeScript, React, Next.js and AWS. Backend architecture, data pipelines and payments.",
+    "keywords": "Senior Full-Stack Software Engineer, Node.js Developer, TypeScript, NestJS, React, Next.js, Python, FastAPI, PostgreSQL, Redis, AWS, Terraform, Backend Architecture, Payment Integration, Remote Contract Developer, Remote UTC+5",
+    "personDescription": "Senior full-stack engineer specializing in backend architecture, data pipelines and payment systems with Node.js, TypeScript and AWS."
+  },
+  "projectsPage": {
+    "metaTitle": "Projects | Zagham Arif, Senior Full-Stack Software Engineer",
+    "metaDescription": "Backend architecture, data pipelines and payment systems in Node.js, TypeScript, Python and AWS: price auditing, donations and live sports stats.",
+    "intro": "Backend, data pipeline and payment projects in Node.js, TypeScript, Python and AWS. Pick one to open it: the problem, what I did, what changed."
+  },
+  "contact": {
+    "metaTitle": "Contact | Zagham Arif, Senior Full-Stack Software Engineer",
+    "metaDescription": "Contact Zagham Arif, a remote senior full-stack engineer (UTC+5), about contract or full-time work in Node.js, TypeScript, React, Next.js and AWS."
+  },
+  "notFound": {
+    "title": "404 - Page Not Found",
+    "description": "The page you are looking for does not exist.",
+    "backToHome": "Go to Homepage"
+  },
+  "projectsData": {
+    "price-auditing-backend": {
+      "description": "Retail price auditing for a US retailer, driven from a mobile app in the aisle. Designed the backend from scratch: over 2 million records per run pulled from an external feed, queued through Redis and written in parallel by Node.js worker threads, then served back paginated and queryable. Node.js, Express, TypeScript and TypeORM on AWS ECS Fargate, with Terraform-managed infrastructure and Datadog logging.",
+      "imageAlt": "Architecture diagram of the retail price auditing backend: external feed to Redis queue to Node.js worker pool to batch insert, on AWS ECS Fargate",
+      "kind": "Data pipeline · Retail"
+    },
+    "recurring-donations-platform": {
+      "description": "Recurring donations and payments platform for a direct client. Built scheduled recurring transactions, with authentication, storage and edge functions on Supabase and a Next.js and TypeScript front end.",
+      "kind": "Payments · Non-profit"
+    },
+    "playertotals": {
+      "description": "Live sports statistics platform covering NBA, NFL and MLB. Stats are fetched on a 5-minute cycle, so what fans see is at most 2–3 minutes old. Built on Node.js and TypeScript, with Redis queues and Node.js worker threads keeping heavy processing off the API, and MongoDB for versioned history.",
+      "imageAlt": "Architecture diagram of the PlayerTotals real-time platform: scheduled game data extraction, Redis queue, Node.js and MongoDB API, React live stats dashboard",
+      "kind": "Real-time · Sports"
+    },
+    "memberstore": {
+      "description": "One storefront serving multiple independent merchants, each selling under their own brand. Stripe handles payments, merchant onboarding and webhook reconciliation behind a KeystoneJS and GraphQL API on MongoDB, with a Next.js and TypeScript front end.",
+      "imageAlt": "Architecture diagram of the Memberstore multi-merchant storefront: Next.js frontend, GraphQL API on KeystoneJS, Stripe payments and onboarding, and webhook event handling",
+      "kind": "Commerce · Payments"
+    },
+    "civasource": {
+      "description": "AI-assisted product matching for a supply marketplace. Extracts up to 1,000 products per minute using asyncio with Redis caching, behind a FastAPI service with authentication.",
+      "imageAlt": "Architecture diagram of the CivaSource data pipeline: concurrent source scrapers, Redis queue, AI product matching engine and FastAPI services",
+      "kind": "AI matching · Marketplace"
+    },
+    "safety-compliance-platform": {
+      "description": "Safety checklists and compliance workflows running across multiple industrial sites, with a multi-site audit trail. Moved monolithic APIs to serverless microservices on AWS Lambda with Terraform and cut infrastructure cost by around 30 percent. Directed the team across frontend architecture and cloud infrastructure.",
+      "kind": "Compliance · Enterprise"
+    },
+    "real-time-gaming-platform": {
+      "description": "Real-time gaming platform. Built JavaScript bot libraries and WebSocket connections for in-game bot behavior and communication, plus the UI and command libraries used to control them.",
+      "imageAlt": "Architecture diagram of the real-time gaming platform: control UI and command libraries, WebSocket messaging, JavaScript bot libraries, in-game actions",
+      "kind": "Real-time · Gaming"
+    },
+    "tradefundrr": {
+      "description": "Trading education platform with an integrated CRM used by its own sales team. Contributed core features, API testing and sprint delivery in an agile team. Python, Flask, Django and React.",
+      "imageAlt": "Architecture diagram of TradeFundrr: React front end, Python APIs on Flask and Django, integrated CRM, sales team follow-up",
+      "kind": "EdTech · CRM"
+    },
+    "autotempest": {
+      "description": "Car search across many listing sites at once, filtered in a single form. Built the responsive React front end and the REST API that queries scraped listings out of MySQL.",
+      "imageAlt": "Screenshot of the AutoTempest home page showing the aggregated used car search form",
+      "kind": "Search · Automotive"
+    },
+    "points-app": {
+      "description": "Customer loyalty scheme where points convert into mobile top-up codes. Built the redemption flow and payment processing on Node.js, React and MySQL.",
+      "imageAlt": "Architecture diagram of the Points App: loyalty points balance, redemption in React, payment processing on Node.js and MySQL, mobile top-up code issued",
+      "kind": "Loyalty · Payments"
+    },
+    "al-khair-traders-pos": {
+      "description": "Replaced a paper process for a wholesale trader: products, suppliers, purchases, sales, returns and quotations in one system, with role-based permissions down to the module level. Node.js, Express and TypeORM behind React with TanStack Query, including JWT authentication, versioned migrations and generated API documentation.",
+      "imageAlt": "Architecture diagram of the Al Khair Traders POS: React client with TanStack Query, JWT role-based auth, Express API with TypeORM, MySQL database",
+      "kind": "Business app · Wholesale"
+    },
+    "deployment-tool": {
+      "description": "Final year project that removes the hand translation step between Couchbase and Firebase: it converts N1QL queries into Firebase Cloud Functions and deploys them.",
+      "imageAlt": "Pipeline diagram of the N1QL-to-Firebase tool: Couchbase N1QL queries translated into Firebase Cloud Functions and deployed",
+      "kind": "Developer tool · University"
+    }
+  },
+  "experiencesData": {
+    "freelance": {
+      "title": "Freelance Full-Stack Developer",
+      "company": "Self-employed",
+      "location": "Remote",
+      "summary": "Building a recurring donations and payments platform for a direct client, end to end.",
+      "responsibilities": [
+        "Building a recurring donations and payments platform for a direct client, working directly with them on scope, architecture and releases",
+        "Designed scheduled recurring transaction handling with retry, idempotency and reconciliation logic so a failed charge never double-bills a supporter",
+        "Built authentication, row-level security, storage and Deno edge functions on Supabase with PostgreSQL behind them",
+        "Implemented the front end in Next.js App Router and TypeScript, server-rendered, with form validation and typed API contracts",
+        "Set up the cron-driven scheduler that runs recurring charges and writes an auditable transaction history",
+        "Own delivery end to end, from requirements and architecture through deployment and client communication"
+      ]
+    },
+    "xavor": {
+      "title": "Senior Software Engineer",
+      "company": "Xavor Corporation",
+      "location": "Pakistan (US client)",
+      "summary": "Designed the backend of a retail price auditing product from scratch, for a US retailer, on AWS.",
+      "responsibilities": [
+        "Designed the backend for a retail price auditing product from scratch, working directly with the US client and under experienced technical leadership",
+        "Processed and cached over 2 million records per run from an external data feed, using scheduled cron jobs and Redis so the mobile client never waits on the source system",
+        "Sustained high-volume inserts through Redis job queues and Node.js worker threads running in parallel, with backpressure so a slow write never stalls ingestion",
+        "Built the REST API in Node.js, Express, TypeScript and TypeORM, serving the mobile client paginated, filterable and sortable data",
+        "Containerised the service with Docker and ran it on AWS ECS Fargate, with the whole environment defined in Terraform",
+        "Integrated Okta for authentication, Zod for request validation, and Swagger for API documentation the client team worked against",
+        "Shipped Datadog logging and monitoring through FireLens sidecars, so failures in the ingestion pipeline were visible rather than silent",
+        "Onboarded junior developers, reviewed their pull requests, and coordinated delivery in JIRA"
+      ]
+    },
+    "hashlogics": {
+      "title": "Senior Software Engineer",
+      "company": "Hashlogics",
+      "location": "Pakistan",
+      "summary": "Led delivery teams across four products, from AI product matching to serverless compliance platforms.",
+      "responsibilities": [
+        "Led development teams on multiple high-impact projects including CivaSource, PlayerTotals, and a real-time gaming platform",
+        "Directed a team building a site safety and compliance platform, moving monolithic APIs to serverless microservices on AWS Lambda with infrastructure as code in Terraform",
+        "Built AI-driven product matching, authentication and product management services in Python and FastAPI, backed by PostgreSQL and Redis",
+        "Architected micro-frontends so several teams could ship into one product without blocking each other",
+        "Kept high-volume pipelines moving with Redis queues for concurrent scraping, matching and real-time processing",
+        "Delivered real-time player statistics on Node.js, TypeScript and MongoDB, with scheduled extraction jobs feeding live dashboards",
+        "Built a trading education CRM in Python, Flask, Django and React, covering lead capture through to the sales team workflow",
+        "Ran AWS deployments and CI/CD, and took part in estimation, sprint planning and client-facing technical calls",
+        "Named Employee of the Month for delivery and team leadership"
+      ]
+    },
+    "skupreme": {
+      "title": "Software Engineer",
+      "company": "SKUPREME",
+      "location": "Remote (US)",
+      "summary": "Front end of an e-commerce CRM with automated order and catalog management, in a remote US team.",
+      "responsibilities": [
+        "Built order, inventory and customer dashboards, an admin panel and reporting for an e-commerce CRM with automated order and catalog management",
+        "Built responsive, accessible interfaces in Next.js and TypeScript using modern React patterns and component composition",
+        "Integrated the dashboard against existing REST APIs, handling loading, empty and error states properly",
+        "Improved perceived performance by trimming re-renders and deferring non-critical data",
+        "Worked in Scrum with a fully remote US team, tracking delivery in ClickUp and keeping the codebase to its review standards"
+      ]
+    },
+    "homeats": {
+      "title": "Software Engineer",
+      "company": "Homeats",
+      "location": "Remote (Turkey)",
+      "summary": "Full-stack work on the dashboard and APIs of an online healthy food marketplace.",
+      "responsibilities": [
+        "Extended the web dashboard of an online healthy food marketplace, covering menus, orders and vendor management",
+        "Built the front end in Next.js and TypeScript, and the REST APIs behind it in Node.js",
+        "Modelled and queried the data layer so list and detail views stayed fast as the catalogue grew",
+        "Maintained Swagger documentation so the wider team and mobile developers could work against the API",
+        "Built responsive layouts down to small phone widths"
+      ]
+    },
+    "memberhood": {
+      "title": "Software Engineer",
+      "company": "Memberhood Inc.",
+      "location": "Remote (Germany)",
+      "summary": "Built the backend and storefront of a multi-merchant membership commerce platform with Stripe.",
+      "responsibilities": [
+        "Built the backend of a membership commerce platform on KeystoneJS, GraphQL and MongoDB, serving multiple independent merchants from one storefront",
+        "Integrated Stripe for subscription payments, merchant onboarding and payout flows",
+        "Implemented webhook handling with signature verification and idempotent processing, so a retried event never charged twice",
+        "Implemented the Next.js and TypeScript storefront against both GraphQL and REST APIs",
+        "Coordinated staged deployments across environments and kept the CI/CD pipelines running",
+        "Worked across time zones with an international team, in English, on a daily delivery cadence"
+      ]
+    },
+    "gulzarsoft": {
+      "title": "Associate Software Engineer",
+      "company": "GulzarSoft Software House",
+      "location": "Pakistan",
+      "summary": "First professional role: full-stack JavaScript across several client web applications.",
+      "responsibilities": [
+        "First professional role, working across the stack in JavaScript on client web applications",
+        "Led a small team of developers across client projects, and handled client calls and training for new joiners",
+        "Built responsive web applications in React.js and Node.js, both independently and as part of a team",
+        "Wrote REST APIs for filtering, search, pagination and database management over MySQL and MongoDB",
+        "Built a customer loyalty product where points convert into mobile top-up codes, including the payment step",
+        "Built a car search front end over scraped listings, with a filter form that stayed fast on large result sets",
+        "Built SICP, an e-presentations app for research events deployed on AWS, and a cron-driven vehicle data scraper into MongoDB",
+        "Delivered in sprints, took part in agile planning, and learned code review as a habit rather than a gate"
+      ]
+    }
+  },
+  "home": {
+    "nav": {
+      "role": "Senior full-stack · Backend",
+      "work": "Work",
+      "skills": "Skills",
+      "experience": "Experience",
+      "writing": "Writing",
+      "contact": "Contact",
+      "modeLabel": "How to read this site",
+      "plain": "Plain English",
+      "tech": "Engineering",
+      "commandMenu": "Open quick menu",
+      "otherLanguage": "Ver en español",
+      "otherLanguageShort": "ES",
+      "themeToggle": "Switch light or dark theme",
+      "hire": "Hire me",
+      "plainShort": "Plain",
+      "techShort": "Tech",
+      "mainNav": "Main",
+      "skip": "Skip to content",
+      "menu": "Menu",
+      "menuLabel": "Site menu",
+      "menuClose": "Close menu",
+      "loading": "Loading…"
+    },
+    "hero": {
+      "greeting": "Hi, I'm Zagham",
+      "role": "Senior full-stack engineer · Node.js, TypeScript, AWS",
+      "available": "Available for projects and roles · Remote, UTC+5",
+      "headline": "You bring the problem. I'll figure out the system.",
+      "lede": {
+        "plain": "I build the behind-the-scenes systems that keep products fast, reliable and safe with your data, and I deliver them on the timeline you need, even when the full picture isn't clear on day one.",
+        "tech": "Senior full-stack engineer. I design APIs, queues, caches and AWS serverless infrastructure in Node.js and TypeScript, and take migrations, payments and high-volume data work from scope to production."
+      },
+      "book": "Book a 20-min call",
+      "seeWork": "See my work",
+      "resume": "Download resume",
+      "numbers": {
+        "years": "years in production",
+        "projects": "projects shipped",
+        "teams": "teams worked with",
+        "downtime": "downtime on a live payments move"
+      }
+    },
+    "console": {
+      "title": {
+        "plain": "Try to break my system",
+        "tech": "sim://patterns-from-production"
+      },
+      "live": "Live",
+      "metrics": {
+        "latency": {
+          "plain": "page speed",
+          "tech": "p95 latency"
+        },
+        "queue": {
+          "plain": "waiting jobs",
+          "tech": "queue depth"
+        },
+        "workers": {
+          "plain": "helpers on duty",
+          "tech": "workers"
+        },
+        "failed": {
+          "plain": "visitors affected",
+          "tech": "failed requests"
+        }
+      },
+      "nodes": {
+        "users": "users",
+        "api": "API",
+        "cache": "cache",
+        "queue": "queue",
+        "workers": "workers",
+        "db": "DB",
+        "dbSub": "history",
+        "provider": "provider",
+        "providerSub": "third-party API",
+        "rps": "{count} req/s"
+      },
+      "scenarios": {
+        "spike": {
+          "label": {
+            "plain": "10× more visitors",
+            "tech": "Traffic spike ×10"
+          },
+          "from": "from: compliance and price-auditing work"
+        },
+        "provider": {
+          "label": {
+            "plain": "Data supplier goes down",
+            "tech": "Kill upstream provider"
+          },
+          "from": "from: PlayerTotals"
+        },
+        "duplicate": {
+          "label": {
+            "plain": "Payment sent twice",
+            "tech": "Duplicate charge request"
+          },
+          "from": "from: donations platform"
+        }
+      },
+      "log": {
+        "healthy": {
+          "plain": "everything running smoothly",
+          "tech": "healthy · cache hit ratio 96%"
+        },
+        "spikeIn": {
+          "plain": "10× visitors arrive; extra work waits in line instead of crashing the site",
+          "tech": "burst ×10 · queue absorbing 418 jobs"
+        },
+        "spikeScale": {
+          "plain": "more helpers called in automatically (2 → 8)",
+          "tech": "workers autoscaled 2 → 8"
+        },
+        "spikeDone": {
+          "plain": "line cleared · nobody turned away",
+          "tech": "queue drained · 0 dropped"
+        },
+        "providerDown": {
+          "plain": "the data supplier stops responding",
+          "tech": "upstream 503 · circuit open"
+        },
+        "providerFallback": {
+          "plain": "our own saved copy keeps serving visitors",
+          "tech": "serving last-known from Redis + MongoDB history"
+        },
+        "providerDone": {
+          "plain": "visitors affected: 0",
+          "tech": "users affected: 0 · retry with backoff in 30s"
+        },
+        "dupFirst": {
+          "plain": "donor clicks “Donate $25”",
+          "tech": "POST /charge key=don_8f2a → 201 charged $25"
+        },
+        "dupSecond": {
+          "plain": "the same payment arrives again (double click, retry)",
+          "tech": "POST /charge key=don_8f2a → replay detected"
+        },
+        "dupDone": {
+          "plain": "recognised as a repeat · donor charged once",
+          "tech": "idempotency key held → 200, no second charge"
+        },
+        "reset": {
+          "plain": "back to normal",
+          "tech": "reset · healthy"
+        }
+      },
+      "footnote": "Simulation of patterns from my real projects",
+      "reset": "Reset",
+      "pause": "Pause animation",
+      "play": "Play animation"
+    },
+    "marquee": {
+      "pause": "Pause the scrolling skills",
+      "play": "Play the scrolling skills"
+    },
+    "capabilities": {
+      "kicker": "01 / What I do",
+      "title": "Where I'm strongest",
+      "intro": {
+        "plain": "The parts users never see but always feel: speed, reliability, and data that's right.",
+        "tech": "Backend-heavy full-stack: service design, async processing, data modelling and infrastructure as code."
+      },
+      "items": {
+        "backend": {
+          "title": "Backend and APIs",
+          "body": {
+            "plain": "Fast, typed APIs your apps and partners can rely on.",
+            "tech": "REST and GraphQL in Node.js and TypeScript, validated with Zod, documented with Swagger."
+          }
+        },
+        "cloud": {
+          "title": "Cloud and serverless",
+          "body": {
+            "plain": "Infrastructure that scales up for busy days and costs less on quiet ones.",
+            "tech": "AWS Lambda, ECS Fargate, SQS and S3; monoliths moved to microservices; Terraform for everything."
+          }
+        },
+        "data": {
+          "title": "Data, queues and caching",
+          "body": {
+            "plain": "Millions of records moved, and pages that stay instant.",
+            "tech": "Redis queues and caches, Kinesis streams, worker pools with backpressure."
+          }
+        },
+        "lead": {
+          "title": "Full-stack and team lead",
+          "body": {
+            "plain": "From the first client call to a shipped product, with a team behind it.",
+            "tech": "Next.js front ends, estimates, sprint planning, code review, and leading teams of up to four."
+          }
+        }
+      }
+    },
+    "work": {
+      "kicker": "02 / Work",
+      "title": "Problems I've solved",
+      "intro": "Pick a project to open it. Each one follows the same path: the problem, what I did, what changed.",
+      "problem": "The problem",
+      "did": "What I did",
+      "changed": "What changed",
+      "tryIt": "See this pattern in the live console",
+      "readCase": "Read the full case study",
+      "pendingNote": "Number being confirmed",
+      "filterLabel": "Showing work that used {skill}",
+      "clearFilter": "Clear",
+      "moreTitle": "Everything else I’ve built",
+      "allProjects": "See all {count} projects",
+      "visit": "Visit",
+      "archive": {
+        "title": "All projects",
+        "project": "Project",
+        "what": "What it is",
+        "builtWith": "Built with",
+        "link": "Link"
+      },
+      "lanes": {
+        "client": "Client",
+        "service": "Service",
+        "data": "Data"
+      }
+    },
+    "stack": {
+      "kicker": "03 / Stack",
+      "title": "My stack, by depth",
+      "intro": "Grouped by how much I use each tool. Pick a skill to see where I used it.",
+      "tiers": {
+        "core": {
+          "name": "Core",
+          "rule": "What I build with every day, across my roles since 2021."
+        },
+        "strong": {
+          "name": "Strong",
+          "rule": "Shipped to production on several projects."
+        },
+        "familiar": {
+          "name": "Familiar",
+          "rule": "Used on specific projects."
+        }
+      },
+      "whereUsed": "Where I used it",
+      "examples": "Examples from my roles and projects",
+      "noRecord": "Not yet listed on a project here.",
+      "showWork": "Show this work",
+      "close": "Close"
+    },
+    "experience": {
+      "kicker": "04 / Career",
+      "title": "Where I've worked",
+      "intro": "Five years across product companies and agencies, with clients in the US, Germany and Turkey.",
+      "now": "Now",
+      "showAll": "Show all achievements",
+      "award": "Employee of the Month",
+      "short": {
+        "freelance": [
+          "Building a recurring donations and payments platform end to end, from scope to deployment",
+          "Retry, idempotency and reconciliation so a failed charge never double-bills a supporter"
+        ],
+        "xavor": [
+          "Designed a retail price-auditing backend from scratch for a US retailer",
+          "2M+ records per run through Redis queues and parallel Node.js workers on ECS Fargate"
+        ],
+        "hashlogics": [
+          "Led teams across four products, including the safety compliance platform and PlayerTotals",
+          "Moved monolithic APIs to serverless microservices on AWS Lambda with Terraform"
+        ],
+        "memberhood": [
+          "Built the backend and storefront of Memberstore, a multi-merchant membership shop, with the product team in Germany",
+          "Stripe subscriptions, merchant onboarding and webhooks with idempotent processing, on KeystoneJS, GraphQL and MongoDB"
+        ],
+        "skupreme": [
+          "Built order, inventory and customer dashboards for an e-commerce CRM with automated order and catalog management",
+          "Shipped the admin panel and reporting in Next.js and TypeScript, in a remote US team running Scrum"
+        ],
+        "homeats": [
+          "Full-stack on a healthy food marketplace: the Next.js dashboard for menus, orders and vendors, and the Node.js REST APIs behind it",
+          "Kept the Swagger docs current so the mobile developers and the wider team could build against the API"
+        ],
+        "gulzarsoft": [
+          "First role: full-stack React and Node.js apps for clients, including a car-listing search and a points-for-top-up loyalty app",
+          "Led a small team of developers across client projects, alongside client calls and training new joiners"
+        ]
+      }
+    },
+    "writing": {
+      "kicker": "05 / Writing",
+      "title": "Notes from production",
+      "intro": "The long version of the problems above, plus short notes on single bugs and how I fixed them.",
+      "all": "All writing"
+    },
+    "how": {
+      "kicker": "06 / How I work",
+      "title": "What working with me is like",
+      "steps": {
+        "find": {
+          "title": "I find out what you really need",
+          "body": "Even when the full picture isn't clear yet. I ask until it is, and explain the options in plain words."
+        },
+        "design": {
+          "title": "I design within your limits",
+          "body": "The database you can't change, the access you can't give, the budget you have. I solve it inside those."
+        },
+        "deliver": {
+          "title": "I deliver on time, honestly",
+          "body": "You hear about risks early, and you get what we agreed, when we agreed it."
+        }
+      }
+    },
+    "contact": {
+      "kicker": "07 / Contact",
+      "title": "Something to build, fix or ship?",
+      "body": "Frontend, backend, deployments or a second opinion on your architecture. Freelance work, a senior remote role, or just a technical chat: tell me what you're working on.",
+      "book": "Book a 20-min call",
+      "upwork": "Hire me on Upwork",
+      "email": "Email",
+      "copy": "Copy",
+      "copied": "Copied",
+      "linkedin": "LinkedIn",
+      "github": "GitHub",
+      "localTime": "Local time",
+      "city": "Remote",
+      "form": {
+        "title": "Send a message",
+        "topic": "What's it about? (optional)",
+        "topics": {
+          "frontend": "Frontend",
+          "backend": "Backend",
+          "deployment": "DevOps",
+          "architecture": "Architecture",
+          "other": "Something else"
+        },
+        "name": "Name",
+        "email": "Email",
+        "emailPlaceholder": "you@company.com",
+        "message": "Message",
+        "messagePlaceholder": "What you're working on, and where you're stuck…",
+        "send": "Send message",
+        "sending": "Sending…",
+        "sentTitle": "Message sent. Thank you!",
+        "sentBody": "I'll reply to the email you gave me soon.",
+        "failed": {
+          "send": "Your message couldn't be sent. Please email me at",
+          "verify": "We couldn't confirm you're not a bot. Refresh the page and try again, or email me at",
+          "limit": "You've sent a few messages already. Please try again in an hour, or email me at"
+        },
+        "errors": {
+          "required": "This field is required.",
+          "email": "Enter a valid email address.",
+          "tooShort": "Please write a little more.",
+          "tooLong": "This is too long.",
+          "noLinks": "Please leave links out of your name.",
+          "tooManyLinks": "Please keep it to 3 links or fewer."
+        },
+        "resetIn": "Back to the form in {seconds}s",
+        "sendAnother": "Send another message"
+      }
+    },
+    "footer": {
+      "rights": "© {year} Zagham Arif",
+      "hint": "Press ⌘ K or Ctrl+K anywhere",
+      "pages": "Pages",
+      "contact": "Contact",
+      "settings": "Language and theme",
+      "allProjects": "All projects",
+      "email": "Email",
+      "bookCall": "Book a call",
+      "source": "Source on GitHub",
+      "built": "Built with Next.js, TypeScript and Tailwind CSS."
+    },
+    "cmdk": {
+      "placeholder": "Type a command or search…",
+      "empty": "No matches",
+      "hint": "↑↓ to move · Enter to run · Esc to close",
+      "groups": {
+        "action": "action",
+        "jump": "go to",
+        "view": "view",
+        "language": "language",
+        "project": "project",
+        "demo": "demo",
+        "file": "file"
+      },
+      "items": {
+        "copyEmail": "Copy my email",
+        "book": "Book a 20-min call",
+        "work": "Go to Work",
+        "skills": "Go to Skills",
+        "experience": "Go to Experience",
+        "writing": "Go to Writing",
+        "contact": "Go to Contact",
+        "plain": "Switch to Plain English",
+        "tech": "Switch to Engineering detail",
+        "theme": "Toggle light or dark theme",
+        "system": "Use my system theme",
+        "language": "Ver en español",
+        "resume": "Download resume",
+        "open": "Open {project}",
+        "demo": "Try it: kill the data provider"
+      },
+      "copied": "Email copied"
+    }
+  },
+  "caseStudies": {
+    "safety": {
+      "category": "Enterprise · AWS serverless",
+      "title": "Safety Compliance Platform",
+      "result": "3–4 min → instant*",
+      "problem": {
+        "plain": "Company trees 20–30 levels deep took minutes to load and often failed. The database couldn't be changed.",
+        "tech": "Hierarchies 20–30 levels deep, up to 30 children per node, in RDS. Recursive assembly in Lambda took 3–4 min and timed out. NoSQL was not an option."
+      },
+      "did": {
+        "plain": "Built a ready-made copy of the tree that updates itself every time something changes.",
+        "tech": "Precomputed hierarchy JSON in S3, rebuilt by a sync Lambda on every change through SQS (latest wins). Reads skip RDS entirely."
+      },
+      "changed": {
+        "plain": "Pages now load the tree instantly.",
+        "tech": "No recursion on the read path, and the Lambda timeouts are gone."
+      },
+      "kpis": ["tree load time", "lower infrastructure cost", "levels deep"],
+      "diagram": {
+        "aria": "Company edit → SQS → sync Lambda → S3 tree.json → read Lambda → UI. Before: UI → Lambda → recursive database joins, 3–4 min, timeout.",
+        "before": "before: UI → Lambda → recursive DB joins · 3–4 min · timeout",
+        "edit": "company edit",
+        "editSub": "parent / child",
+        "sqsSub": "latest wins",
+        "syncSub": "DB → JSON",
+        "treeSub": "always current",
+        "readSub": "no recursion"
+      }
+    },
+    "donations": {
+      "category": "Payments · live migration",
+      "title": "Recurring Donations Platform",
+      "result": "0 downtime · 0 data loss",
+      "problem": {
+        "plain": "A live donations platform had to move to a new system with no downtime, no lost records, no access to payment details, and a daily 5 AM charge run that could never be missed.",
+        "tech": "Live recurring-payments platform moving to a new Postgres-based backend and auth provider. No production access (payment tokens in the DB), a CMS schema that could not be exported directly, and a daily 5 AM charge cron."
+      },
+      "did": {
+        "plain": "Planned and rehearsed every step on a test copy first, then ran the move myself, working directly with the client.",
+        "tech": "Extraction scripts through the CMS API, covering referenced modules, media and tokens, rehearsed on staging. Auth migrated; the cron guarded through cutover."
+      },
+      "changed": {
+        "plain": "The move went smoothly, donors never noticed, and I earned a bonus for it.",
+        "tech": "0 downtime, 0 data loss, 0 tokens exposed, 0 missed charge runs. Bonus earned."
+      },
+      "kpis": ["downtime", "records lost", "missed charge runs"],
+      "diagram": {
+        "aria": "Old backend and auth → migration scripts rehearsed on staging → new Postgres platform with new auth; the daily 5 AM charge run never missed.",
+        "old": "old backend",
+        "oldSub": "+ old auth",
+        "scripts": "migration scripts",
+        "scriptsSub": "rehearsed on staging",
+        "new": "new platform",
+        "newSub": "Postgres + new auth",
+        "cron": "5 AM charge run",
+        "cronSub": "never missed ✓"
+      }
+    },
+    "playertotals": {
+      "category": "Sports data · public product · team of 4",
+      "title": "PlayerTotals: live sports stats",
+      "result": "Stats at most 2–3 min old",
+      "problem": {
+        "plain": "The client wanted fast, recent NBA, NFL and MLB stats, and the data supplier limits how often you can ask.",
+        "tech": "External stats APIs with hard rate limits, and a requirement for near-real-time stats across three leagues."
+      },
+      "did": {
+        "plain": "Fetch on a schedule, keep the newest stats in fast memory, and keep our own copy of the history.",
+        "tech": "Cron ingestion every 5 minutes into MongoDB (versioned, keeps history); a Redis hot window with bounded memory and instance count."
+      },
+      "changed": {
+        "plain": "Stats load fast, are at most 2–3 minutes old, and old stats survive even if the supplier drops them.",
+        "tech": "Data at most 2–3 min old, upstream rate limits respected, history independent of the provider."
+      },
+      "kpis": ["maximum data age", "rate-limit blocks", "developers led"],
+      "diagram": {
+        "aria": "Stats APIs → cron jobs every 5 minutes → Redis hot window and MongoDB full history → fans.",
+        "apis": "stats APIs",
+        "apisSub": "rate-limited",
+        "cron": "cron jobs",
+        "cronSub": "every 5 min",
+        "redisSub": "hot window",
+        "mongoSub": "full history",
+        "fans": "fans"
+      }
+    }
+  },
+  "writing": {
+    "metaTitle": "Writing | Zagham Arif, Senior Full-Stack Software Engineer",
+    "metaDescription": "Case studies and field notes from production: a live payments migration, AWS serverless, live sports data, and queues with worker threads.",
+    "kicker": "Writing",
+    "title": "Notes from production",
+    "intro": "The long version of the problems on my home page, plus short notes on single bugs and how I fixed them. Same path every time: the problem, what I did, what changed.",
+    "filterLabel": "Filter writing",
+    "all": "All",
+    "cases": "Case studies",
+    "notes": "Field notes",
+    "caseLabel": "Case study",
+    "noteLabel": "Field note",
+    "minutes": "{minutes} min read",
+    "updated": "Updated {date}",
+    "back": "Writing",
+    "breadcrumb": "Breadcrumb",
+    "more": "More writing",
+    "onThisPage": "On this page",
+    "relatedCase": "The full case study",
+    "relatedNote": "Related field note",
+    "nextCase": "Next case study",
+    "nextNote": "Next field note",
+    "read": "Read",
+    "modeHint": {
+      "plain": "You are reading the Plain English version. Switch to Engineering at the top for the technical detail.",
+      "tech": "You are reading the Engineering version. Switch to Plain English at the top for the short story."
+    },
+    "byline": "Written by Zagham Arif",
+    "ctaTitle": "Have a system that needs this kind of care?",
+    "ctaBody": "Frontend, backend, deployments or a second opinion on architecture. Tell me what you're working on.",
+    "cta": "Book a 20-min call",
+    "posts": {
+      "live-donations-migration": {
+        "category": "Payments · live migration",
+        "title": "Moving a live donations platform without missing a charge",
+        "summary": "Supporters were charged on a schedule the whole time the data, the logins and the APIs moved.",
+        "result": "0 downtime · 0 data loss · 0 missed runs"
+      },
+      "safety-hierarchy-precompute": {
+        "category": "Enterprise · AWS serverless",
+        "title": "Taking a 30-level company tree out of the request path",
+        "summary": "Company trees 20 to 30 levels deep took 3 to 4 minutes to load and often timed out.",
+        "result": "~30% lower infrastructure cost"
+      },
+      "playertotals-live-stats": {
+        "category": "Sports data · team of 4",
+        "title": "Fresh sports stats under strict rate limits",
+        "summary": "One app fetched, stored and served live stats at once, so pages lagged and scores went stale.",
+        "result": "Stats at most 2–3 min old"
+      },
+      "one-key-per-billing-period": {
+        "category": "Payments",
+        "title": "One key per billing period: how a retried charge never bills twice",
+        "summary": "Retries are where double charges come from. One key per agreement and period stops them.",
+        "result": "No supporter billed twice"
+      },
+      "queues-and-worker-threads": {
+        "category": "Node.js · Redis",
+        "title": "Queues and worker threads: keeping the app responsive while the data loads",
+        "summary": "Heavy processing on the main Node thread made the app wait. Queues and worker threads fixed it.",
+        "result": "Main thread free for requests"
+      },
+      "price-auditing-2m-records": {
+        "category": "Retail · data pipeline",
+        "title": "A price-auditing backend that moves 2M+ records a run",
+        "summary": "A mobile app in the store aisle needed fast answers from a huge external feed that it could never query directly.",
+        "result": "2M+ records per run"
+      },
+      "civasource-ai-matching": {
+        "category": "Python · AI matching",
+        "title": "Making AI product matching fast enough to use",
+        "summary": "Scraping and matching large product catalogs was too slow at the volumes buyers needed.",
+        "result": "~50% faster · 1,000 products/min"
+      },
+      "backpressure-worker-threads": {
+        "category": "Node.js · Redis",
+        "title": "Backpressure: why one slow write can stall a whole feed",
+        "summary": "Reading faster than you can write fills memory and stalls ingestion. Queues and worker threads let the slow side set the pace.",
+        "result": "Ingestion never stalls on a slow write"
+      },
+      "stripe-webhooks-once": {
+        "category": "Payments · Stripe",
+        "title": "Verify, then process once: handling Stripe webhooks safely",
+        "summary": "Stripe can send the same event more than once. Signature checks and idempotent handling make sure it only counts once.",
+        "result": "No retried event charged twice"
+      }
+    }
+  }
+}

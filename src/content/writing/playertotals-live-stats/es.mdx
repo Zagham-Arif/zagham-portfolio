@@ -1,0 +1,67 @@
+## La situación
+
+<Plain>
+
+PlayerTotals muestra estadísticas en directo de la NBA, la NFL y la MLB. Llegó a mi equipo de cuatro después de que otro equipo lo construyera todo dentro de una sola app de Next.js, que obtenía, guardaba y servía las estadísticas a la vez. Las páginas iban lentas, la app se trababa y los resultados se quedaban viejos. Además, el proveedor de datos limita cuántas veces puedes pedirle datos, y los requisitos no estaban claros desde el principio.
+
+</Plain>
+
+<Tech>
+
+La app heredada hacía la ingesta y el servicio en el mismo proceso de Next.js. Las APIs de estadísticas tenían límites de peticiones estrictos, y el cliente quería datos casi en tiempo real para tres ligas. Como líder de un equipo de cuatro desarrolladores, me encargué del cambio de arquitectura.
+
+</Tech>
+
+## Restricciones
+
+- Los límites de peticiones del proveedor no se podían romper.
+- Las estadísticas tenían que estar frescas, con pocos minutos de retraso.
+- El historial tenía que sobrevivir aunque el proveedor borrara datos antiguos.
+- La web tenía que seguir rápida mientras todo esto ocurría.
+
+## Enfoque y compromisos
+
+<Plain>
+
+Dividí la app en dos. Un servidor aparte obtiene las estadísticas cada 5 minutos y la web solo lee. Eso arregló la lentitud, pero creó un problema nuevo: las descargas podían solaparse y el procesamiento pesado frenaba al servidor que atiende la web.
+
+Así que las descargas pasaron a colas y el trabajo pesado se movió a hilos de trabajo separados. El servidor principal quedó libre para atender a los visitantes.
+
+</Plain>
+
+<Tech>
+
+La ingesta pasó a su propio servicio de Node.js con un cron cada 5 minutos. Separarla introdujo un problema de concurrencia: descargas solapadas y procesamiento intensivo en el mismo event loop que atendía las peticiones de la API.
+
+La solución fueron colas de Redis para las descargas y un pool de worker threads de Node.js para el procesamiento, así el hilo principal solo atiende peticiones.
+
+```ts
+// Simplificado. El cron encola; los worker threads hacen el trabajo pesado.
+cron.schedule('*/5 * * * *', () => statsQueue.add({ league }));
+statsQueue.process(job => workerPool.run(job.data)); // worker_threads
+// el hilo principal solo atiende peticiones de la API
+```
+
+El historial versionado va a MongoDB, y una ventana caliente en Redis con memoria limitada guarda las estadísticas recientes que lee la web.
+
+</Tech>
+
+## Resultado
+
+<Plain>
+
+Las estadísticas cargan rápido, nunca tienen más de 2 o 3 minutos y las antiguas se conservan aunque el proveedor las borre.
+
+</Plain>
+
+<Tech>
+
+Datos con 2 o 3 minutos como máximo, límites del proveedor respetados e historial independiente del proveedor.
+
+</Tech>
+
+<Lesson label="Lección">
+
+Separa la ingesta del servicio pronto, y espera un problema de concurrencia en cuanto lo hagas. Es mi ejemplo más claro de heredar un sistema con problemas y arreglar su arquitectura.
+
+</Lesson>

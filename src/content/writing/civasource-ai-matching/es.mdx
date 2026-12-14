@@ -1,0 +1,51 @@
+## La situación
+
+<Plain>
+
+CivaSource ayuda a los compradores a encontrar productos para vender. Lee catálogos grandes de productos, usa IA para emparejar el mismo producto entre proveedores y calcula si vale la pena venderlo. El emparejamiento funcionaba, pero era demasiado lento para los volúmenes que necesitaban los compradores, así que los resultados llegaban tarde.
+
+</Plain>
+
+<Tech>
+
+CivaSource extrae catálogos grandes de productos, empareja productos entre fuentes con IA y analiza la rentabilidad. El matching con IA era demasiado lento a escala: el procesamiento iba elemento a elemento, así que el rendimiento quedaba muy por debajo de lo que necesitaban los compradores.
+
+</Tech>
+
+## Lo que hice
+
+<Plain>
+
+Construí los servicios de extracción y procesamiento para que se trabajen muchos productos a la vez en lugar de uno tras otro, con una cola que mantiene el trabajo en orden. También construí los servicios de gestión de productos y de acceso, y guié al equipo en el diseño mientras programaba con ellos.
+
+</Plain>
+
+<Tech>
+
+- Pasé el procesamiento a asyncio de Python, para que la extracción y el matching se ejecuten en paralelo y no en secuencia.
+- Puse una cola de Redis entre la extracción y el matching, con caché en Redis para las consultas repetidas.
+- Construí los servicios de matching de productos con IA y de análisis de rentabilidad.
+- Expuse la gestión de productos y la autenticación mediante endpoints de FastAPI.
+- Guié técnicamente al equipo además de programar.
+
+</Tech>
+
+## Resultado
+
+<Plain>
+
+El procesamiento pasó a ser alrededor de un 50 % más rápido, y el sistema ahora extrae hasta 1.000 productos por minuto.
+
+</Plain>
+
+<Tech>
+
+Procesamiento alrededor de un 50 % más rápido y hasta 1.000 productos extraídos por minuto con asyncio y caché en Redis.
+
+</Tech>
+
+<Lesson label="Lección">
+
+Cuando el trabajo consiste sobre todo en esperar a la red, la concurrencia gana a una máquina más rápida. Haz que las esperas se solapen y pon una cola delante del paso caro.
+
+</Lesson>

@@ -1,0 +1,41 @@
+## The problem
+
+<Plain>
+
+When a customer pays, Stripe tells your app by sending a message called a webhook. Stripe sends it again if it is not sure the first one arrived, so the same message can show up twice. And anyone on the internet can send a message that pretends to be from Stripe. Treat every message as real and new, and you can activate a membership twice or for someone who never paid.
+
+</Plain>
+
+<Tech>
+
+On Memberstore, a multi-merchant membership shop, Stripe drove subscription payments and merchant onboarding through webhooks. Stripe delivers events at least once and retries on any failure or timeout, so duplicates are normal. The endpoint is also public, so unauthenticated requests have to be rejected.
+
+</Tech>
+
+## The fix
+
+<Plain>
+
+Two checks before acting on any message. First, confirm it really came from Stripe, using the signature Stripe attaches to every message. Second, write down each message's ID the first time you handle it, and ignore it if it comes again.
+
+</Plain>
+
+<Tech>
+
+- **Verify the signature** against the raw request body with the endpoint's signing secret, and reject anything that fails.
+- **Process each event once:** record the event ID before applying its effect, and skip any event already recorded.
+
+```ts
+// Simplified. Verify first, then claim the event ID so a retry is a no-op.
+const event = stripe.webhooks.constructEvent(rawBody, signature, secret);
+if (!(await processedEvents.claim(event.id))) return ok(); // already handled
+await applyEvent(event);
+```
+
+</Tech>
+
+<Lesson label="Takeaway">
+
+A webhook is a claim, not a fact, and it may arrive twice. Check who sent it, then make handling it a second time do nothing.
+
+</Lesson>

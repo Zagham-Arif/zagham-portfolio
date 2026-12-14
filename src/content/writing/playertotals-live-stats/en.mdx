@@ -1,0 +1,67 @@
+## The situation
+
+<Plain>
+
+PlayerTotals shows live NBA, NFL and MLB stats. It came to my team of four after another team had built everything inside one Next.js app, which fetched, stored and served the stats all at once. Pages were slow, the app lagged and scores went stale. The data supplier also limits how often you can ask, and the requirements had been unclear from the start.
+
+</Plain>
+
+<Tech>
+
+The inherited app did ingestion and serving in the same Next.js process. External stats APIs had hard rate limits, and the client wanted near-real-time stats across three leagues. As team lead for four developers, I owned the architecture change.
+
+</Tech>
+
+## Constraints
+
+- The supplier's rate limits could not be broken.
+- Stats had to stay fresh, within a few minutes.
+- History had to survive even if the supplier dropped old data.
+- The web app had to stay fast while all of this ran.
+
+## Approach and trade-offs
+
+<Plain>
+
+I split the app in two. A separate server fetches the stats on a schedule, every 5 minutes, and the website only reads. That fixed the lag, but it created a new problem: fetch runs could overlap, and the heavy processing slowed down the server that answers the website.
+
+So the fetch jobs went into queues, and the heavy work moved onto separate worker threads. The main server stayed free to answer visitors.
+
+</Plain>
+
+<Tech>
+
+Ingestion moved to its own Node.js service on a 5-minute cron. Splitting it out introduced a concurrency problem: overlapping fetch runs, and CPU-heavy processing on the same event loop that served API requests.
+
+The fix was Redis queues for the fetch jobs and a pool of Node.js worker threads for processing, so the main thread only serves requests.
+
+```ts
+// Simplified. Cron enqueues; worker threads do the heavy work.
+cron.schedule('*/5 * * * *', () => statsQueue.add({ league }));
+statsQueue.process(job => workerPool.run(job.data)); // worker_threads
+// the main thread only serves API requests
+```
+
+Versioned history goes to MongoDB, and a Redis hot window with bounded memory holds the recent stats the site reads.
+
+</Tech>
+
+## Result
+
+<Plain>
+
+Stats load fast, are never more than 2 to 3 minutes old, and old stats survive even if the supplier drops them.
+
+</Plain>
+
+<Tech>
+
+Data at most 2 to 3 minutes old, upstream rate limits respected, and history independent of the provider.
+
+</Tech>
+
+<Lesson label="Lesson">
+
+Separate ingestion from serving early, and expect a concurrency problem the moment you do. This is my clearest example of taking over a struggling system and fixing its architecture.
+
+</Lesson>
