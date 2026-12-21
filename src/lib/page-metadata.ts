@@ -7,6 +7,9 @@ import { ogSize } from './og';
 
 const ogLocales = { en: 'en_US', es: 'es_ES' } as const;
 
+// Crawlers like LinkedIn's don't always resolve relative share image URLs.
+export const absoluteUrl = (path: string) => `${Links.siteUrl}${path}`;
+
 export function pageMetadata(
   locale: string,
   path: string,
@@ -15,9 +18,10 @@ export function pageMetadata(
 ): Metadata {
   const images = [
     {
-      url: localePath(locale, '/opengraph-image'),
+      url: absoluteUrl(localePath(locale, '/opengraph-image')),
       ...ogSize,
-      alt: personalInfo.name,
+      alt: title,
+      type: 'image/png',
     },
   ];
   return {
@@ -26,7 +30,7 @@ export function pageMetadata(
     alternates: alternates(locale, path),
     openGraph: {
       type: 'website',
-      url: `${Links.siteUrl}${localePath(locale, path)}`,
+      url: absoluteUrl(localePath(locale, path)),
       title,
       description,
       siteName: `${personalInfo.name} Portfolio`,

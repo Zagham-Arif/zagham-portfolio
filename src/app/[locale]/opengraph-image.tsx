@@ -4,17 +4,17 @@ import { ImageResponse } from 'next/og';
 
 export const size = ogSize;
 export const contentType = 'image/png';
-export const alt = 'Zagham Arif, senior full-stack engineer';
+export const alt =
+  'Zagham Arif, senior full stack developer helping startup founders build and scale SaaS';
 
-// Social preview per locale: headshot, name, role and the translated headline.
+// Social preview per locale: headshot, name, role and the headline from the seo copy.
 export default async function OpengraphImage({
   params,
 }: {
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'home' });
-  const [first, ...rest] = t('hero.headline').split('. ');
+  const t = await getTranslations({ locale, namespace: 'seo' });
   const avatar = await avatarDataUrl();
 
   return new ImageResponse(
@@ -41,7 +41,7 @@ export default async function OpengraphImage({
       >
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           <div style={{ fontSize: 34, fontWeight: 700 }}>Zagham Arif</div>
-          <div style={{ fontSize: 22, color: '#a3adc0' }}>{t('nav.role')}</div>
+          <div style={{ fontSize: 22, color: '#a3adc0' }}>{t('ogRole')}</div>
         </div>
         <div
           style={{
@@ -53,11 +53,11 @@ export default async function OpengraphImage({
             letterSpacing: -2,
           }}
         >
-          <span>{first}.</span>
-          <span style={{ color: '#6f8bff' }}>{rest.join('. ')}</span>
+          <span>{t('ogHeadline')}</span>
+          <span style={{ color: '#6f8bff' }}>{t('ogHeadlineAccent')}</span>
         </div>
         <div style={{ fontSize: 22, color: '#a3adc0' }}>
-          Node.js · TypeScript · AWS · Redis · PostgreSQL
+          Node.js · Next.js · TypeScript · AWS · PostgreSQL
         </div>
       </div>
       <div
