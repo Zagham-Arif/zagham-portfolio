@@ -14,7 +14,7 @@ import { localePath } from 'i18n/config';
 import { personalInfo } from 'lib/data';
 import { personRef } from 'lib/json-ld';
 import { ogSize } from 'lib/og';
-import { pageMetadata } from 'lib/page-metadata';
+import { absoluteUrl, pageMetadata } from 'lib/page-metadata';
 import { normalizeTech } from 'lib/skills';
 import { slugFor } from 'lib/stack';
 import { headingsOf } from 'lib/text';
@@ -78,7 +78,14 @@ export async function generateMetadata({
   );
 
   // Overrides the locale-wide image pageMetadata sets.
-  const images = [{ url: ogImagePath(locale, slug), ...ogSize, alt: title }];
+  const images = [
+    {
+      url: absoluteUrl(ogImagePath(locale, slug)),
+      ...ogSize,
+      alt: title,
+      type: 'image/png',
+    },
+  ];
   return {
     ...base,
     twitter: { ...base.twitter, images },

@@ -1,7 +1,10 @@
 {
   "seo": {
-    "title": "Zagham Arif | Ingeniero Full-Stack Senior, Node.js y AWS",
-    "description": "Ingeniero full-stack sénior en remoto (UTC+5) con más de 5 años en Node.js, TypeScript, React, Next.js y AWS. Arquitectura backend, pipelines de datos y pagos.",
+    "title": "Ayudo a fundadores a crear y escalar SaaS | Zagham Arif",
+    "description": "Desarrollador Full Stack sénior (Node.js, Next.js, AWS). Ayudo a fundadores de startups a crear y escalar productos SaaS y backends hasta el tráfico real.",
+    "ogRole": "Desarrollador Full Stack sénior",
+    "ogHeadline": "Ayudo a fundadores",
+    "ogHeadlineAccent": "a crear y escalar SaaS.",
     "keywords": "Ingeniero Full-Stack Senior, Desarrollador Node.js, TypeScript, NestJS, React, Next.js, Python, FastAPI, PostgreSQL, Redis, AWS, Terraform, Arquitectura Backend, Integración de Pagos, Desarrollador Remoto, Remoto UTC+5",
     "personDescription": "Ingeniero full-stack sénior especializado en arquitectura backend, pipelines de datos y sistemas de pago con Node.js, TypeScript y AWS."
   },
